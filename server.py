@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Modulplanner - minimal server without external dependencies.
+"""FHNW-Modulplanner - minimal server without external dependencies.
 
 Serves the web app from /static and stores one JSON file per name
 in the data directory (default: /data).
@@ -44,7 +44,7 @@ def user_path(slug: str) -> str:
 
 
 class Handler(SimpleHTTPRequestHandler):
-    server_version = "modulplanner"
+    server_version = "fhnw-modulplanner"
     sys_version = ""
 
     def __init__(self, *args, **kwargs):
@@ -86,6 +86,7 @@ class Handler(SimpleHTTPRequestHandler):
 
         if path == "/api/version":
             self._json(HTTPStatus.OK, {"version": APP_VERSION})
+            return
 
         if path == "/api/users":
             users = []
@@ -100,33 +101,40 @@ class Handler(SimpleHTTPRequestHandler):
                     continue
             users.sort(key=lambda u: u["name"].lower())
             self._json(HTTPStatus.OK, users)
+            return
 
         if path.startswith("/api/"):
             slug = slugify(self._api_name() or "")
             if not slug:
                 self._json(HTTPStatus.BAD_REQUEST, {"error": "Invalid name"})
+                return
             try:
                 with open(user_path(slug), encoding="utf-8") as f:
                     self._json(HTTPStatus.OK, json.load(f))
+                    return
             except FileNotFoundError:
                 self._json(HTTPStatus.OK, None)  # new name, no data yet
+                return
 
-        return super().do_GET()
+        super().do_GET()
 
     def do_PUT(self):
         name = self._api_name()
         slug = slugify(name or "")
         if not slug:
             self._json(HTTPStatus.BAD_REQUEST, {"error": "Invalid name"})
+            return
         length = int(self.headers.get("Content-Length") or 0)
         if length <= 0 or length > MAX_BODY:
             self._json(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, {"error": "Invalid size"})
+            return
         try:
             data = json.loads(self.rfile.read(length).decode("utf-8"))
             if not isinstance(data, dict):
                 raise TypeError
-        except (ValueError, UnicodeDecodeError):
+        except (ValueError, TypeError):
             self._json(HTTPStatus.BAD_REQUEST, {"error": "Invalid data"})
+            return
 
         data["name"] = name[:80]
         data["updated"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
@@ -140,5 +148,5 @@ class Handler(SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     os.makedirs(DATA_DIR, exist_ok=True)
-    print(f"Modulplanner {APP_VERSION} running on port {PORT}, data in {DATA_DIR}", flush=True)
+    print(f"FHNW-Modulplanner {APP_VERSION} running on port {PORT}, data in {DATA_DIR}", flush=True)
     ThreadingHTTPServer(("0.0.0.0", PORT), Handler).serve_forever()

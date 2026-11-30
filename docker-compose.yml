@@ -1,7 +1,7 @@
 services:
-  modulplanner:
+  fhnw-modulplanner:
     image: ghcr.io/xilefton/fhnw-modulplanner:latest
-    container_name: modulplanner
+    container_name: fhnw-modulplanner
     restart: unless-stopped
     ports:
       - "8090:8000"

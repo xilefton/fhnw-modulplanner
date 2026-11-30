@@ -1,7 +1,7 @@
 "use strict";
 
 /* =========================================================
-   Modulplanner
+   FHNW-Modulplanner
    Status per module: "" (open) | planned | running | passed
    ========================================================= */
 

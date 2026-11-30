@@ -1,11 +1,11 @@
-# Modulplanner
+# FHNW-Modulplanner
 
 ## NAS (Container Manager)
 
 Auf dem NAS werden nur `docker-compose.yml`, `deploy/update.sh` und der `data`-Ordner gebraucht.
 
    ```
-   modulplanner/
+   fhnw-modulplanner/
    ├── docker-compose.yml
    ├── deploy/update.sh
    └── data/
