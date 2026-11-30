@@ -747,11 +747,6 @@ main#app {
     margin-top: 4px;
 }
 
-
-.sem .tile .meta {
-    white-space: nowrap;
-}
-
 /* ---------- Dialogs ---------- */
 dialog.sheet {
     border: 0;

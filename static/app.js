@@ -60,7 +60,7 @@ const semKey = (s) => {
 const store = {
     get() {
         try {
-            return localStorage.getItem(LS_KEY) || localStorage.getItem("modultracker.name");
+            return localStorage.getItem(LS_KEY);
         } catch {
             return null;
         }

@@ -1,16 +1,5 @@
 # FHNW-Modulplanner
 
-## NAS (Container Manager)
-
-Auf dem NAS werden nur `docker-compose.yml`, `deploy/update.sh` und der `data`-Ordner gebraucht.
-
-   ```
-   fhnw-modulplanner/
-   ├── docker-compose.yml
-   ├── deploy/update.sh
-   └── data/
-   ```
-
 ## Setup
 
 Das Projekt verwendet [uv](https://docs.astral.sh/uv/) für Python-Version, virtuelle Umgebung und Dependencies.
