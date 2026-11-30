@@ -88,7 +88,14 @@ uv run ruff format
 
 ### Lokal entwickeln
 
+.env:
+
+```dotenv
+DATA_DIR=./data
+PORT=8090
+```
+
 ```bash
-DATA_DIR=./data PORT=8090 uv run server.py # → http://localhost:8090
+uv run --env-file .env server.py # → http://localhost:8090
 uv run tests/smoke_test.py # dieselben Tests wie auf GitHub
 ```
