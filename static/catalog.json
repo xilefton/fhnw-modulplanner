@@ -1,66 +1,585 @@
 {
   "studiengang": "Data Science & Artificial Intelligence 2024 - 2027 Vollzeit",
   "totalEcts": 180,
+  "semestersTerm": "HS26",
   "groups": [
+    {
+      "key": "math",
+      "name": "Mathematische Kompetenzen",
+      "required": 12,
+      "modules": [
+        {
+          "id": "math/koma/3",
+          "code": "koma",
+          "ects": 3,
+          "name": "Konvergenz Mathematik",
+          "level": "basis"
+        },
+        {
+          "id": "math/gan/3",
+          "code": "gan",
+          "ects": 3,
+          "name": "Grundlagen der Analysis",
+          "level": "basis"
+        },
+        {
+          "id": "math/gla/3",
+          "code": "gla",
+          "ects": 3,
+          "name": "Grundlagen der linearen Algebra",
+          "level": "basis"
+        },
+        {
+          "id": "math/mag/3",
+          "code": "mag",
+          "ects": 3,
+          "name": "Mathematische Grundlagen",
+          "level": "basis"
+        },
+        {
+          "id": "math/ala/3",
+          "code": "ala",
+          "ects": 3,
+          "name": "Anwendungen der linearen Algebra",
+          "level": "intermediate"
+        },
+        {
+          "id": "math/vta/3",
+          "code": "vta",
+          "ects": 3,
+          "name": "Vertiefende Themen der Analysis",
+          "level": "intermediate"
+        },
+        {
+          "id": "math/oml/3",
+          "code": "oml",
+          "ects": 3,
+          "name": "Optimierung für Machine Learning",
+          "level": "advanced"
+        }
+      ]
+    },
+    {
+      "key": "da",
+      "name": "Datenanalyse",
+      "required": 15,
+      "modules": [
+        {
+          "id": "da/eda/4",
+          "code": "eda",
+          "ects": 4,
+          "name": "Explorative Datenanalyse",
+          "level": "basis"
+        },
+        {
+          "id": "da/wer/3",
+          "code": "wer",
+          "ects": 3,
+          "name": "Wahrscheinlichkeitsrechnen",
+          "level": "basis"
+        },
+        {
+          "id": "da/lire/4",
+          "code": "lire",
+          "ects": 4,
+          "name": "Lineare Regression",
+          "level": "intermediate"
+        },
+        {
+          "id": "da/daw/3",
+          "code": "daw",
+          "ects": 3,
+          "name": "Data Wrangling",
+          "level": "intermediate"
+        },
+        {
+          "id": "da/llr/3",
+          "code": "llr",
+          "ects": 3,
+          "name": "Lineare und Logistische Regression",
+          "level": "intermediate"
+        },
+        {
+          "id": "da/mlr/3",
+          "code": "mlr",
+          "ects": 3,
+          "name": "Multiple Lineare Regression",
+          "level": "intermediate"
+        },
+        {
+          "id": "da/stl/4",
+          "code": "stl",
+          "ects": 4,
+          "name": "Statistisches Lernen",
+          "level": "advanced"
+        },
+        {
+          "id": "da/bda/2",
+          "code": "bda",
+          "ects": 2,
+          "name": "Bayes'sche Datenanalyse",
+          "level": "advanced"
+        },
+        {
+          "id": "da/spz/3",
+          "code": "spz",
+          "ects": 3,
+          "name": "Stochastische Prozesse und Zeitreihen",
+          "level": "advanced"
+        }
+      ]
+    },
+    {
+      "key": "inf",
+      "name": "Informatik und Programmierung",
+      "required": 10,
+      "modules": [
+        {
+          "id": "inf/gpr/3",
+          "code": "gpr",
+          "ects": 3,
+          "name": "Grundkompetenz Programmieren",
+          "level": "basis"
+        },
+        {
+          "id": "inf/prr/3",
+          "code": "prr",
+          "ects": 3,
+          "name": "Programmieren in R",
+          "level": "basis"
+        },
+        {
+          "id": "inf/cth/3",
+          "code": "cth",
+          "ects": 3,
+          "name": "Computational Thinking",
+          "level": "intermediate"
+        },
+        {
+          "id": "inf/kip/3",
+          "code": "kip",
+          "ects": 3,
+          "name": "KI-gestütztes Programmieren",
+          "level": "intermediate"
+        },
+        {
+          "id": "inf/ofp/2",
+          "code": "ofp",
+          "ects": 2,
+          "name": "Objektorientiert und Funktional Programmieren",
+          "level": "intermediate"
+        },
+        {
+          "id": "inf/ealg/3",
+          "code": "ealg",
+          "ects": 3,
+          "name": "Effiziente Algorithmen",
+          "level": "intermediate"
+        },
+        {
+          "id": "inf/sko/3",
+          "code": "sko",
+          "ects": 3,
+          "name": "Softwarekonstruktion",
+          "level": "intermediate"
+        },
+        {
+          "id": "inf/wet/2",
+          "code": "wet",
+          "ects": 2,
+          "name": "Webtechnologien",
+          "level": "intermediate"
+        },
+        {
+          "id": "inf/wet/3",
+          "code": "wet",
+          "ects": 3,
+          "name": "Webtechnologien",
+          "level": "intermediate"
+        }
+      ]
+    },
+    {
+      "key": "dvi",
+      "name": "Datenverarbeitung und Infrastruktur",
+      "required": 12,
+      "modules": [
+        {
+          "id": "dvi/gdb/3",
+          "code": "gdb",
+          "ects": 3,
+          "name": "Grundkompetenz Datenbanken",
+          "level": "basis"
+        },
+        {
+          "id": "dvi/git/2",
+          "code": "git",
+          "ects": 2,
+          "name": "Grundkompetenz IT",
+          "level": "basis"
+        },
+        {
+          "id": "dvi/daw/4",
+          "code": "daw",
+          "ects": 4,
+          "name": "Data Wrangling",
+          "level": "intermediate"
+        },
+        {
+          "id": "dvi/ddi/3",
+          "code": "ddi",
+          "ects": 3,
+          "name": "Datenbankdesign und Implementierung",
+          "level": "intermediate"
+        },
+        {
+          "id": "dvi/idb/2",
+          "code": "idb",
+          "ects": 2,
+          "name": "IoT Data Collection",
+          "level": "intermediate"
+        },
+        {
+          "id": "dvi/dae/3",
+          "code": "dae",
+          "ects": 3,
+          "name": "Data Engineering",
+          "level": "intermediate"
+        },
+        {
+          "id": "dvi/gbsv/3",
+          "code": "gbsv",
+          "ects": 3,
+          "name": "Grundlagen der Bild- und Signalverarbeitung",
+          "level": "intermediate"
+        },
+        {
+          "id": "dvi/wdb/2",
+          "code": "wdb",
+          "ects": 2,
+          "name": "Web Datenbeschaffung",
+          "level": "intermediate"
+        },
+        {
+          "id": "dvi/cic/3",
+          "code": "cic",
+          "ects": 3,
+          "name": "Cloud Infrastructure and Computing",
+          "level": "advanced"
+        },
+        {
+          "id": "dvi/mlops/3",
+          "code": "mlops",
+          "ects": 3,
+          "name": "Machine Learning & AI Operations",
+          "level": "advanced"
+        },
+        {
+          "id": "dvi/hpc/3",
+          "code": "hpc",
+          "ects": 3,
+          "name": "High Performance Computing",
+          "level": "advanced"
+        },
+        {
+          "id": "dvi/hpcp/3",
+          "code": "hpcp",
+          "ects": 3,
+          "name": "High-Performance Computing in Practice",
+          "level": "advanced"
+        }
+      ]
+    },
+    {
+      "key": "ml",
+      "name": "Machine Learning",
+      "required": 7,
+      "modules": [
+        {
+          "id": "ml/gml/6",
+          "code": "gml",
+          "ects": 6,
+          "name": "Grundkompetenz Machine Learning",
+          "level": "intermediate"
+        },
+        {
+          "id": "ml/del/3",
+          "code": "del",
+          "ects": 3,
+          "name": "Deep Learning",
+          "level": "advanced"
+        },
+        {
+          "id": "ml/vdl/3",
+          "code": "vdl",
+          "ects": 3,
+          "name": "Vertiefung Deep Learning",
+          "level": "advanced"
+        },
+        {
+          "id": "ml/rle/2",
+          "code": "rle",
+          "ects": 2,
+          "name": "Reinforcement Learning",
+          "level": "advanced"
+        },
+        {
+          "id": "ml/eai/3",
+          "code": "eai",
+          "ects": 3,
+          "name": "Explainable AI",
+          "level": "advanced"
+        }
+      ]
+    },
     {
       "key": "ads",
       "name": "Angewandte Data Science",
       "required": 11,
       "modules": [
         {
-          "id": "ads/oeks/3",
-          "code": "oeks",
-          "ects": 3
+          "id": "ads/gds/2",
+          "code": "gds",
+          "ects": 2,
+          "name": "Grundverständnis Data Science",
+          "level": "basis"
         },
         {
           "id": "ads/aml/4",
           "code": "aml",
-          "ects": 4
-        },
-        {
-          "id": "ads/dlbs/3",
-          "code": "dlbs",
-          "ects": 3
+          "ects": 4,
+          "name": "Angewandtes Machine Learning",
+          "level": "intermediate"
         },
         {
           "id": "ads/ealm/3",
           "code": "ealm",
-          "ects": 3
-        },
-        {
-          "id": "ads/gds/2",
-          "code": "gds",
-          "ects": 2
+          "ects": 3,
+          "name": "Entwicklung von Anwendungen mit Large Language Models",
+          "level": "intermediate"
         },
         {
           "id": "ads/mss/3",
           "code": "mss",
-          "ects": 3
+          "ects": 3,
+          "name": "Modellierung und Simulation komplexer Systeme",
+          "level": "intermediate"
         },
         {
           "id": "ads/ngs/3",
           "code": "ngs",
-          "ects": 3
-        },
-        {
-          "id": "ads/npr/3",
-          "code": "npr",
-          "ects": 3
-        },
-        {
-          "id": "ads/OLads1/3",
-          "code": "OLads1",
-          "ects": 3
+          "ects": 3,
+          "name": "Nachhaltige Gestaltung datengetriebener Systeme",
+          "level": "intermediate"
         },
         {
           "id": "ads/rsy/4",
           "code": "rsy",
-          "ects": 4
+          "ects": 4,
+          "name": "Recommender Systems",
+          "level": "intermediate"
         },
         {
           "id": "ads/san/4",
           "code": "san",
-          "ects": 4
+          "ects": 4,
+          "name": "Soziale Netzwerke Analysieren",
+          "level": "intermediate"
+        },
+        {
+          "id": "ads/npr/3",
+          "code": "npr",
+          "ects": 3,
+          "name": "Natural Language Processing",
+          "level": "advanced"
+        },
+        {
+          "id": "ads/dlbs/3",
+          "code": "dlbs",
+          "ects": 3,
+          "name": "Deep Learning auf Bild und Signal",
+          "level": "advanced"
+        }
+      ]
+    },
+    {
+      "key": "dv",
+      "name": "Datenvisualisierung",
+      "required": 4,
+      "modules": [
+        {
+          "id": "dv/gdv/3",
+          "code": "gdv",
+          "ects": 3,
+          "name": "Fundamentals of Data Visualization",
+          "level": "basis"
+        },
+        {
+          "id": "dv/ivi/2",
+          "code": "ivi",
+          "ects": 2,
+          "name": "Interactive Visualization",
+          "level": "basis"
+        },
+        {
+          "id": "dv/van/2",
+          "code": "van",
+          "ects": 2,
+          "name": "Visual Analytics",
+          "level": "intermediate"
+        }
+      ]
+    },
+    {
+      "key": "kom",
+      "name": "Kommunikation",
+      "required": 9,
+      "modules": [
+        {
+          "id": "kom/gsr/3",
+          "code": "gsr",
+          "ects": 3,
+          "name": "Grundkompetenz Schreiben",
+          "level": "basis"
+        },
+        {
+          "id": "kom/pra/3",
+          "code": "pra",
+          "ects": 3,
+          "name": "Präsentieren",
+          "level": "basis"
+        },
+        {
+          "id": "kom/wiar/2",
+          "code": "wiar",
+          "ects": 2,
+          "name": "Wirkungsvoll Argumentieren",
+          "level": "basis"
+        },
+        {
+          "id": "kom/dko/2",
+          "code": "dko",
+          "ects": 2,
+          "name": "Digital kommunizieren",
+          "level": "basis"
+        },
+        {
+          "id": "kom/std/2",
+          "code": "std",
+          "ects": 2,
+          "name": "Storytelling with Data",
+          "level": "intermediate"
+        },
+        {
+          "id": "kom/vsr/3",
+          "code": "vsr",
+          "ects": 3,
+          "name": "Vertiefung Schreiben",
+          "level": "intermediate"
+        }
+      ]
+    },
+    {
+      "key": "gww",
+      "name": "Geistes- und Wirtschaftswissenschaften",
+      "required": 14,
+      "modules": [
+        {
+          "id": "gww/ink/2",
+          "code": "ink",
+          "ects": 2,
+          "name": "Informationskompetenz",
+          "level": "basis"
+        },
+        {
+          "id": "gww/ire/2",
+          "code": "ire",
+          "ects": 2,
+          "name": "Informatikrecht",
+          "level": "basis"
+        },
+        {
+          "id": "gww/wiv/2",
+          "code": "wiv",
+          "ects": 2,
+          "name": "Wissenschaftliches Vorgehen",
+          "level": "basis"
+        },
+        {
+          "id": "gww/dgm/2",
+          "code": "dgm",
+          "ects": 2,
+          "name": "Datengestützte Geschäftsmodelle",
+          "level": "basis"
+        },
+        {
+          "id": "gww/dtds/2",
+          "code": "dtds",
+          "ects": 2,
+          "name": "Design Thinking für Data Scientists",
+          "level": "basis"
+        },
+        {
+          "id": "gww/gki/3",
+          "code": "gki",
+          "ects": 3,
+          "name": "Gesellschaftliche Auswirkungen von KI-Design",
+          "level": "intermediate"
+        },
+        {
+          "id": "gww/ere/2",
+          "code": "ere",
+          "ects": 2,
+          "name": "Ethisches Reflektieren",
+          "level": "intermediate"
+        },
+        {
+          "id": "gww/eim/2",
+          "code": "eim",
+          "ects": 2,
+          "name": "Ethisches Implementieren",
+          "level": "intermediate"
+        },
+        {
+          "id": "gww/dre/2",
+          "code": "dre",
+          "ects": 2,
+          "name": "Datenrecht",
+          "level": "intermediate"
+        },
+        {
+          "id": "gww/pgk/2",
+          "code": "pgk",
+          "ects": 2,
+          "name": "Politik Geschichte Kultur",
+          "level": "intermediate"
+        },
+        {
+          "id": "gww/bwg/3",
+          "code": "bwg",
+          "ects": 3,
+          "name": "Betriebswirtschaftliche Grundkompetenz",
+          "level": "intermediate"
+        },
+        {
+          "id": "gww/dei/4",
+          "code": "dei",
+          "ects": 4,
+          "name": "Digital Entrepreneurship & Innovation",
+          "level": "intermediate"
+        },
+        {
+          "id": "gww/dlea/2",
+          "code": "dlea",
+          "ects": 2,
+          "name": "Data Leadership",
+          "level": "intermediate"
+        },
+        {
+          "id": "gww/rane/3",
+          "code": "rane",
+          "ects": 3,
+          "name": "Rahmenbedingungen für eine nachhaltige Entwicklung"
         }
       ]
     },
@@ -70,64 +589,74 @@
       "required": 10,
       "modules": [
         {
-          "id": "awk/smg/2",
-          "code": "smg",
-          "ects": 2
-        },
-        {
-          "id": "awk/pwm/2",
-          "code": "pwm",
-          "ects": 2
-        },
-        {
-          "id": "awk/OLako2/3",
-          "code": "OLako2",
-          "ects": 3
-        },
-        {
-          "id": "awk/OLako1/3",
-          "code": "OLako1",
-          "ects": 3
-        },
-        {
           "id": "awk/lwk/2",
           "code": "lwk",
-          "ects": 2
+          "ects": 2,
+          "name": "Lernwerkstatt",
+          "level": "basis"
         },
         {
-          "id": "awk/lds/2",
-          "code": "lds",
-          "ects": 2
-        },
-        {
-          "id": "awk/lage/2",
-          "code": "lage",
-          "ects": 2
-        },
-        {
-          "id": "awk/kit/3",
-          "code": "kit",
-          "ects": 3
-        },
-        {
-          "id": "awk/iko/2",
-          "code": "iko",
-          "ects": 2
+          "id": "awk/smg/2",
+          "code": "smg",
+          "ects": 2,
+          "name": "Selbstmanagement",
+          "level": "basis"
         },
         {
           "id": "awk/dpo/3",
           "code": "dpo",
-          "ects": 3
+          "ects": 3,
+          "name": "Digitales Portfolio",
+          "level": "basis"
+        },
+        {
+          "id": "awk/kit/3",
+          "code": "kit",
+          "ects": 3,
+          "name": "Kollaboration in Teams",
+          "level": "basis"
         },
         {
           "id": "awk/col/2",
           "code": "col",
-          "ects": 2
+          "ects": 2,
+          "name": "CoLab",
+          "level": "basis"
         },
         {
           "id": "awk/bpo/2",
           "code": "bpo",
-          "ects": 2
+          "ects": 2,
+          "name": "Bachelorportfolio",
+          "level": "basis"
+        },
+        {
+          "id": "awk/iko/2",
+          "code": "iko",
+          "ects": 2,
+          "name": "Interkulturelle Kompetenz",
+          "level": "intermediate"
+        },
+        {
+          "id": "awk/pwm/2",
+          "code": "pwm",
+          "ects": 2,
+          "name": "Persönliches Wissensmanagement",
+          "level": "intermediate"
+        },
+        {
+          "id": "awk/lds/2",
+          "code": "lds",
+          "ects": 2,
+          "name": "Leadership",
+          "level": "intermediate"
+        },
+        {
+          "id": "awk/lage/2",
+          "code": "lage",
+          "ects": 2,
+          "name": "Laufbahn Aktiv Gestalten",
+          "level": "advanced"
         }
       ]
     },
@@ -137,153 +666,39 @@
       "required": 42,
       "modules": [
         {
-          "id": "cp/OLchp3/3",
-          "code": "OLchp3",
-          "ects": 3
-        },
-        {
-          "id": "cp/OLchp2/3",
-          "code": "OLchp2",
-          "ects": 3
-        },
-        {
-          "id": "cp/OLchp1/3",
-          "code": "OLchp1",
-          "ects": 3
-        },
-        {
-          "id": "cp/ghc/3",
-          "code": "ghc",
-          "ects": 3
-        },
-        {
-          "id": "cp/cich/3",
-          "code": "cich",
-          "ects": 3
-        },
-        {
-          "id": "cp/cwm1/4",
-          "code": "cwm1",
-          "ects": 4
-        },
-        {
-          "id": "cp/pro5D/6",
-          "code": "pro5D",
-          "ects": 6
-        },
-        {
-          "id": "cp/pro4I/6",
-          "code": "pro4I",
-          "ects": 6
-        },
-        {
-          "id": "cp/pro4D/6",
-          "code": "pro4D",
-          "ects": 6
-        },
-        {
-          "id": "cp/pro3I/6",
-          "code": "pro3I",
-          "ects": 6
-        },
-        {
-          "id": "cp/pro3D/6",
-          "code": "pro3D",
-          "ects": 6
-        },
-        {
-          "id": "cp/pro2D/6",
-          "code": "pro2D",
-          "ects": 6
+          "id": "cp/prax1/6",
+          "code": "prax1",
+          "ects": 6,
+          "name": "Praxisprojekt",
+          "semesters": [
+            2,
+            3,
+            5
+          ]
         },
         {
           "id": "cp/prax2/6",
           "code": "prax2",
-          "ects": 6
+          "ects": 6,
+          "name": "Praxisprojekt",
+          "semesters": [
+            2,
+            3,
+            5
+          ]
         },
         {
-          "id": "cp/prax1/6",
-          "code": "prax1",
-          "ects": 6
+          "id": "cp/pro2D/6",
+          "code": "pro2D",
+          "ects": 6,
+          "name": "Projekt 1 & 2 Data Science",
+          "semesters": [
+            2
+          ]
         },
         {
-          "id": "cp/cx6/6",
-          "code": "cx6",
-          "ects": 6
-        },
-        {
-          "id": "cp/cx5/6",
-          "code": "cx5",
-          "ects": 6
-        },
-        {
-          "id": "cp/cx4/6",
-          "code": "cx4",
-          "ects": 6
-        },
-        {
-          "id": "cp/cx3/6",
-          "code": "cx3",
-          "ects": 6
-        },
-        {
-          "id": "cp/cwe1/6",
-          "code": "cwe1",
-          "ects": 6
-        },
-        {
-          "id": "cp/ctg1/6",
-          "code": "ctg1",
-          "ects": 6
-        },
-        {
-          "id": "cp/csp1/6",
-          "code": "csp1",
-          "ects": 6
-        },
-        {
-          "id": "cp/cpei/6",
-          "code": "cpei",
-          "ects": 6
-        },
-        {
-          "id": "cp/cnlp1/6",
-          "code": "cnlp1",
-          "ects": 6
-        },
-        {
-          "id": "cp/cml2/6",
-          "code": "cml2",
-          "ects": 6
-        },
-        {
-          "id": "cp/cml1/6",
-          "code": "cml1",
-          "ects": 6
-        },
-        {
-          "id": "cp/cgml/6",
-          "code": "cgml",
-          "ects": 6
-        },
-        {
-          "id": "cp/ced1/6",
-          "code": "ced1",
-          "ects": 6
-        },
-        {
-          "id": "cp/cdl1/6",
-          "code": "cdl1",
-          "ects": 6
-        },
-        {
-          "id": "cp/cdk1/6",
-          "code": "cdk1",
-          "ects": 6
-        },
-        {
-          "id": "cp/cdas/6",
-          "code": "cdas",
+          "id": "cp/cda1/6",
+          "code": "cda1",
           "ects": 6
         },
         {
@@ -292,19 +707,182 @@
           "ects": 6
         },
         {
-          "id": "cp/cda1/6",
-          "code": "cda1",
+          "id": "cp/cdk1/6",
+          "code": "cdk1",
           "ects": 6
         },
         {
-          "id": "cp/cdps/6",
-          "code": "cdps",
+          "id": "cp/pro3I/6",
+          "code": "pro3I",
           "ects": 6
+        },
+        {
+          "id": "cp/pro4I/6",
+          "code": "pro4I",
+          "ects": 6
+        },
+        {
+          "id": "cp/ctg1/6",
+          "code": "ctg1",
+          "ects": 6,
+          "name": "Digital Atlas of Swiss Food Culture",
+          "semesters": [
+            3,
+            5
+          ]
+        },
+        {
+          "id": "cp/cwe1/6",
+          "code": "cwe1",
+          "ects": 6
+        },
+        {
+          "id": "cp/cml1/6",
+          "code": "cml1",
+          "ects": 6
+        },
+        {
+          "id": "cp/cml2/6",
+          "code": "cml2",
+          "ects": 6
+        },
+        {
+          "id": "cp/cx3/6",
+          "code": "cx3",
+          "ects": 6,
+          "name": "Challenge X 3",
+          "semesters": [
+            3,
+            5
+          ]
+        },
+        {
+          "id": "cp/cx4/6",
+          "code": "cx4",
+          "ects": 6
+        },
+        {
+          "id": "cp/cich/3",
+          "code": "cich",
+          "ects": 3,
+          "name": "Climate Justice!? Daten-Challenge: Klima & Gerechtigkeit",
+          "semesters": [
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "id": "cp/ghc/3",
+          "code": "ghc",
+          "ects": 3
+        },
+        {
+          "id": "cp/cx5/6",
+          "code": "cx5",
+          "ects": 6,
+          "name": "Challenge X 5",
+          "semesters": [
+            3,
+            5
+          ]
+        },
+        {
+          "id": "cp/cx6/6",
+          "code": "cx6",
+          "ects": 6
+        },
+        {
+          "id": "cp/pro3D/6",
+          "code": "pro3D",
+          "ects": 6,
+          "name": "Projekt 3 & 4 Data Science",
+          "semesters": [
+            3,
+            5
+          ]
+        },
+        {
+          "id": "cp/pro4D/6",
+          "code": "pro4D",
+          "ects": 6
+        },
+        {
+          "id": "cp/cnlp1/6",
+          "code": "cnlp1",
+          "ects": 6
+        },
+        {
+          "id": "cp/ccv1/6",
+          "code": "ccv1",
+          "ects": 6
+        },
+        {
+          "id": "cp/cdl1/6",
+          "code": "cdl1",
+          "ects": 6
+        },
+        {
+          "id": "cp/cgml/6",
+          "code": "cgml",
+          "ects": 6,
+          "name": "Fraud-Detection using Graphs",
+          "semesters": [
+            5
+          ]
+        },
+        {
+          "id": "cp/pro5D/6",
+          "code": "pro5D",
+          "ects": 6,
+          "name": "Projekt 5 Data Science",
+          "semesters": [
+            5
+          ]
+        },
+        {
+          "id": "cp/bat/12",
+          "code": "bat",
+          "ects": 12,
+          "name": "Bachelorthesis",
+          "semesters": [
+            5
+          ]
+        },
+        {
+          "id": "cp/cwm1/4",
+          "code": "cwm1",
+          "ects": 4
+        },
+        {
+          "id": "cp/csp1/6",
+          "code": "csp1",
+          "ects": 6,
+          "name": "Time-series Challenge",
+          "semesters": [
+            3,
+            5
+          ]
+        },
+        {
+          "id": "cp/ced1/6",
+          "code": "ced1",
+          "ects": 6,
+          "name": "Demografie Challenge",
+          "semesters": [
+            1,
+            2
+          ]
         },
         {
           "id": "cp/cds1/6",
           "code": "cds1",
-          "ects": 6
+          "ects": 6,
+          "name": "Balance Energy Price Prediction Challenge",
+          "semesters": [
+            3,
+            5
+          ]
         },
         {
           "id": "cp/cde2/6",
@@ -314,12 +892,12 @@
         {
           "id": "cp/cde1/6",
           "code": "cde1",
-          "ects": 6
-        },
-        {
-          "id": "cp/ccv1/6",
-          "code": "ccv1",
-          "ects": 6
+          "ects": 6,
+          "name": "Cybersecurity Challenge / Vision-based Traffic Monitoring",
+          "semesters": [
+            1,
+            2
+          ]
         },
         {
           "id": "cp/cba1/6",
@@ -334,158 +912,17 @@
         {
           "id": "cp/cai1/6",
           "code": "cai1",
-          "ects": 6
+          "ects": 6,
+          "name": "Agentic AI Challenge",
+          "semesters": [
+            1,
+            2
+          ]
         },
         {
           "id": "cp/oc1/9",
           "code": "oc1",
           "ects": 9
-        },
-        {
-          "id": "cp/bat/12",
-          "code": "bat",
-          "ects": 12
-        }
-      ]
-    },
-    {
-      "key": "da",
-      "name": "Datenanalyse",
-      "required": 15,
-      "modules": [
-        {
-          "id": "da/bda/2",
-          "code": "bda",
-          "ects": 2
-        },
-        {
-          "id": "da/daw/3",
-          "code": "daw",
-          "ects": 3
-        },
-        {
-          "id": "da/eda/4",
-          "code": "eda",
-          "ects": 4
-        },
-        {
-          "id": "da/lire/4",
-          "code": "lire",
-          "ects": 4
-        },
-        {
-          "id": "da/llr/3",
-          "code": "llr",
-          "ects": 3
-        },
-        {
-          "id": "da/mlr/3",
-          "code": "mlr",
-          "ects": 3
-        },
-        {
-          "id": "da/stl/4",
-          "code": "stl",
-          "ects": 4
-        },
-        {
-          "id": "da/spz/3",
-          "code": "spz",
-          "ects": 3
-        },
-        {
-          "id": "da/wer/3",
-          "code": "wer",
-          "ects": 3
-        }
-      ]
-    },
-    {
-      "key": "dvi",
-      "name": "Datenverarbeitung und Infrastruktur",
-      "required": 12,
-      "modules": [
-        {
-          "id": "dvi/cic/3",
-          "code": "cic",
-          "ects": 3
-        },
-        {
-          "id": "dvi/dae/3",
-          "code": "dae",
-          "ects": 3
-        },
-        {
-          "id": "dvi/daw/4",
-          "code": "daw",
-          "ects": 4
-        },
-        {
-          "id": "dvi/ddi/3",
-          "code": "ddi",
-          "ects": 3
-        },
-        {
-          "id": "dvi/gdb/3",
-          "code": "gdb",
-          "ects": 3
-        },
-        {
-          "id": "dvi/git/2",
-          "code": "git",
-          "ects": 2
-        },
-        {
-          "id": "dvi/gbsv/3",
-          "code": "gbsv",
-          "ects": 3
-        },
-        {
-          "id": "dvi/hpc/3",
-          "code": "hpc",
-          "ects": 3
-        },
-        {
-          "id": "dvi/hpcp/3",
-          "code": "hpcp",
-          "ects": 3
-        },
-        {
-          "id": "dvi/idb/2",
-          "code": "idb",
-          "ects": 2
-        },
-        {
-          "id": "dvi/mlops/3",
-          "code": "mlops",
-          "ects": 3
-        },
-        {
-          "id": "dvi/wdb/2",
-          "code": "wdb",
-          "ects": 2
-        }
-      ]
-    },
-    {
-      "key": "dv",
-      "name": "Datenvisualisierung",
-      "required": 4,
-      "modules": [
-        {
-          "id": "dv/gdv/3",
-          "code": "gdv",
-          "ects": 3
-        },
-        {
-          "id": "dv/ivi/2",
-          "code": "ivi",
-          "ects": 2
-        },
-        {
-          "id": "dv/van/2",
-          "code": "van",
-          "ects": 2
         }
       ]
     },
@@ -494,286 +931,6 @@
       "name": "Freie Module",
       "required": 0,
       "modules": []
-    },
-    {
-      "key": "gww",
-      "name": "Geistes- und Wirtschaftswissenschaften",
-      "required": 14,
-      "modules": [
-        {
-          "id": "gww/ire/2",
-          "code": "ire",
-          "ects": 2
-        },
-        {
-          "id": "gww/dre/2",
-          "code": "dre",
-          "ects": 2
-        },
-        {
-          "id": "gww/bwg/3",
-          "code": "bwg",
-          "ects": 3
-        },
-        {
-          "id": "gww/wiv/2",
-          "code": "wiv",
-          "ects": 2
-        },
-        {
-          "id": "gww/wizu/3",
-          "code": "wizu",
-          "ects": 3
-        },
-        {
-          "id": "gww/sma/3",
-          "code": "sma",
-          "ects": 3
-        },
-        {
-          "id": "gww/rane/3",
-          "code": "rane",
-          "ects": 3
-        },
-        {
-          "id": "gww/pgk/2",
-          "code": "pgk",
-          "ects": 2
-        },
-        {
-          "id": "gww/OLgww3/3",
-          "code": "OLgww3",
-          "ects": 3
-        },
-        {
-          "id": "gww/OLgww2/3",
-          "code": "OLgww2",
-          "ects": 3
-        },
-        {
-          "id": "gww/OLgww1/3",
-          "code": "OLgww1",
-          "ects": 3
-        },
-        {
-          "id": "gww/nms/3",
-          "code": "nms",
-          "ects": 3
-        },
-        {
-          "id": "gww/ink/2",
-          "code": "ink",
-          "ects": 2
-        },
-        {
-          "id": "gww/goek/3",
-          "code": "goek",
-          "ects": 3
-        },
-        {
-          "id": "gww/gki/3",
-          "code": "gki",
-          "ects": 3
-        },
-        {
-          "id": "gww/ere/2",
-          "code": "ere",
-          "ects": 2
-        },
-        {
-          "id": "gww/eim/2",
-          "code": "eim",
-          "ects": 2
-        },
-        {
-          "id": "gww/dei/4",
-          "code": "dei",
-          "ects": 4
-        },
-        {
-          "id": "gww/dtds/2",
-          "code": "dtds",
-          "ects": 2
-        },
-        {
-          "id": "gww/dgm/2",
-          "code": "dgm",
-          "ects": 2
-        },
-        {
-          "id": "gww/dlea/2",
-          "code": "dlea",
-          "ects": 2
-        },
-        {
-          "id": "gww/bmis/3",
-          "code": "bmis",
-          "ects": 3
-        }
-      ]
-    },
-    {
-      "key": "inf",
-      "name": "Informatik und Programmierung",
-      "required": 10,
-      "modules": [
-        {
-          "id": "inf/cth/3",
-          "code": "cth",
-          "ects": 3
-        },
-        {
-          "id": "inf/ealg/3",
-          "code": "ealg",
-          "ects": 3
-        },
-        {
-          "id": "inf/gpr/3",
-          "code": "gpr",
-          "ects": 3
-        },
-        {
-          "id": "inf/kip/3",
-          "code": "kip",
-          "ects": 3
-        },
-        {
-          "id": "inf/ofp/2",
-          "code": "ofp",
-          "ects": 2
-        },
-        {
-          "id": "inf/prr/3",
-          "code": "prr",
-          "ects": 3
-        },
-        {
-          "id": "inf/sko/3",
-          "code": "sko",
-          "ects": 3
-        },
-        {
-          "id": "inf/wet/2",
-          "code": "wet",
-          "ects": 2
-        },
-        {
-          "id": "inf/wet/3",
-          "code": "wet",
-          "ects": 3
-        }
-      ]
-    },
-    {
-      "key": "kom",
-      "name": "Kommunikation",
-      "required": 9,
-      "modules": [
-        {
-          "id": "kom/wiar/2",
-          "code": "wiar",
-          "ects": 2
-        },
-        {
-          "id": "kom/vsr/3",
-          "code": "vsr",
-          "ects": 3
-        },
-        {
-          "id": "kom/std/2",
-          "code": "std",
-          "ects": 2
-        },
-        {
-          "id": "kom/pra/3",
-          "code": "pra",
-          "ects": 3
-        },
-        {
-          "id": "kom/gsr/3",
-          "code": "gsr",
-          "ects": 3
-        },
-        {
-          "id": "kom/dko/2",
-          "code": "dko",
-          "ects": 2
-        }
-      ]
-    },
-    {
-      "key": "ml",
-      "name": "Machine Learning",
-      "required": 7,
-      "modules": [
-        {
-          "id": "ml/del/3",
-          "code": "del",
-          "ects": 3
-        },
-        {
-          "id": "ml/eai/3",
-          "code": "eai",
-          "ects": 3
-        },
-        {
-          "id": "ml/gml/6",
-          "code": "gml",
-          "ects": 6
-        },
-        {
-          "id": "ml/rle/2",
-          "code": "rle",
-          "ects": 2
-        },
-        {
-          "id": "ml/vdl/3",
-          "code": "vdl",
-          "ects": 3
-        }
-      ]
-    },
-    {
-      "key": "math",
-      "name": "Mathematische Kompetenzen",
-      "required": 12,
-      "modules": [
-        {
-          "id": "math/ala/3",
-          "code": "ala",
-          "ects": 3
-        },
-        {
-          "id": "math/gan/3",
-          "code": "gan",
-          "ects": 3
-        },
-        {
-          "id": "math/gla/3",
-          "code": "gla",
-          "ects": 3
-        },
-        {
-          "id": "math/koma/3",
-          "code": "koma",
-          "ects": 3
-        },
-        {
-          "id": "math/mag/3",
-          "code": "mag",
-          "ects": 3
-        },
-        {
-          "id": "math/oml/3",
-          "code": "oml",
-          "ects": 3
-        },
-        {
-          "id": "math/vta/3",
-          "code": "vta",
-          "ects": 3
-        }
-      ]
     }
   ]
 }

@@ -7,6 +7,7 @@
 
 const STATUS_ORDER = ["", "planned", "running", "passed"];
 const STATUS_LABEL = {"": "Offen", planned: "Geplant", running: "Laufend", passed: "Bestanden"};
+const LEVEL_LABEL = {basis: "Basis", intermediate: "Intermediate", advanced: "Advanced"};
 const LS_KEY = "modulplanner.name";
 
 let catalog = null;          // from catalog.json
@@ -206,27 +207,35 @@ function matches(m) {
     if (filter === "open" && s) return false;
     if (query) {
         const note = (data.modules[m.id]?.note || "").toLowerCase();
-        if (!m.code.toLowerCase().includes(query) && !note.includes(query)) return false;
+        const name = (m.name || "").toLowerCase();
+        if (!m.code.toLowerCase().includes(query) && !name.includes(query) && !note.includes(query)) return false;
     }
     return true;
 }
+
+// Study semesters a challenge/project is offered for (e.g. "HS26: Semester 1/2")
+const semestersText = (m) => m.semesters ? `${catalog.semestersTerm ? `${catalog.semestersTerm}: ` : ""}Semester ${m.semesters.join("/")}` : "";
 
 function tileEl(m, {showGroup = false} = {}) {
     const e = data.modules[m.id] || {};
     const s = e.s || "";
     const bits = [`${m.ects} ECTS`];
+    if (m.level) bits.push(LEVEL_LABEL[m.level]);
+    if (m.semesters) bits.push(`Sem. ${m.semesters.join("/")}`);
     if (showGroup) bits.unshift(moduleIndex[m.id].group.name.split(/[ -]/)[0]);
     else if ((s === "running" || s === "planned") && e.sem) bits.push(e.sem.replace(/ 20(\d\d)$/, "$1"));
     const codeLine = el("span", {class: "code-line"}, el("span", {class: "code", text: m.code}));
     if (s === "passed" && e.g) codeLine.append(el("b", {class: "grade", text: e.g}));
+    const label = m.name ? `${m.code} – ${m.name}` : m.code;
+    const semInfo = semestersText(m);
 
-    return el("div", {class: `tile ${s}${e.note ? " has-note" : ""}`, "data-id": m.id},
+    return el("div", {class: `tile ${s}${m.level ? ` lvl-${m.level}` : ""}${e.note ? " has-note" : ""}`, "data-id": m.id},
         el("button", {
             class: "main", type: "button",
-            title: `${m.code} – ${STATUS_LABEL[s]}${e.sem ? ` (${e.sem})` : ""}${e.note ? `\n${e.note}` : ""}\nTippen: Status wechseln`,
-            "aria-label": `${m.code}, ${m.ects} ECTS, ${STATUS_LABEL[s]}`,
+            title: `${label}${semInfo ? `\n${semInfo}` : ""}\n${STATUS_LABEL[s]}${e.sem ? ` (${e.sem})` : ""}${e.note ? `\n${e.note}` : ""}\nTippen: Status wechseln`,
+            "aria-label": `${label}, ${m.ects} ECTS, ${STATUS_LABEL[s]}`,
             onclick: () => cycle(m.id),
-        }, codeLine, el("span", {class: "meta", text: bits.join(" · ")})),
+        }, codeLine, m.name ? el("span", {class: "name", text: m.name}) : null, el("span", {class: "meta", text: bits.join(" · ")})),
         el("button", {class: "edit", type: "button", title: "Details", "aria-label": `${m.code} bearbeiten`, text: "✎", onclick: () => openModule(m.id)}),
     );
 }
@@ -360,8 +369,8 @@ function openModule(id) {
     editingId = id;
     const {mod, group} = moduleIndex[id];
     const e = data.modules[id] || {};
-    $("#mdCode").textContent = mod.code;
-    $("#mdMeta").textContent = `${group.name} · ${mod.ects} ECTS`;
+    $("#mdCode").textContent = mod.name || mod.code;
+    $("#mdMeta").textContent = [mod.name ? mod.code : null, group.name, `${mod.ects} ECTS`, LEVEL_LABEL[mod.level], semestersText(mod)].filter(Boolean).join(" · ");
     const sel = $("#mdSem");
     sel.replaceChildren(el("option", {value: "", text: "–"}), ...semesterList().map((s) => el("option", {value: s, text: s})));
     sel.value = e.sem || "";
