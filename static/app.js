@@ -2,13 +2,16 @@
 
 /* =========================================================
    FHNW-Modulplanner
-   Status per module: "" (open) | planned | running | passed
+   Stored status per module: "" (open) | planned | passed
+   Display phase: a planned module in the current or a past semester
+   counts as "running", otherwise (future / no semester) as "planned".
    ========================================================= */
 
-const STATUS_ORDER = ["", "planned", "running", "passed"];
+const PHASE_ORDER = ["", "planned", "running", "passed"];
 const STATUS_LABEL = {"": "Offen", planned: "Geplant", running: "Laufend", passed: "Bestanden"};
 const LEVEL_LABEL = {basis: "Basis", intermediate: "Intermediate", advanced: "Advanced"};
 const LS_KEY = "modulplanner.name";
+const SPACES_URL = "https://spaces.informatik.fhnw.ch/spaces/";
 
 let catalog = null;          // from catalog.json
 let moduleIndex = {};        // id -> {mod, group}
@@ -55,6 +58,16 @@ const semKey = (s) => {
     const m = /^(FS|HS) (\d{4})$/.exec(s || "");
     return m ? +m[2] * 2 + (m[1] === "HS" ? 1 : 0) : 99999;
 };
+
+// Legacy data: the former "running" status is now "planned" with a semester
+function normalizeModules(modules = {}) {
+    for (const e of Object.values(modules)) {
+        if (e.s !== "running") continue;
+        e.s = "planned";
+        if (!e.sem) e.sem = currentSemester();
+    }
+    return modules;
+}
 
 /* ---------- Storage ---------- */
 const store = {
@@ -135,7 +148,7 @@ async function login(name) {
     try {
         const d = await api(`/api/users/${encodeURIComponent(name)}`);
         user = d?.name || name;
-        data = {modules: d?.modules || {}, credited: d?.credited || 0};
+        data = {modules: normalizeModules(d?.modules), credited: d?.credited || 0};
     } catch {
         alert("Server nicht erreichbar.");
         return;
@@ -155,6 +168,9 @@ async function login(name) {
 
 /* ---------- Calculations ---------- */
 const st = (id) => data.modules[id]?.s || "";
+// Display phase: "" | planned (future / no semester) | running (current or past semester) | passed
+const phaseOf = (e) => e?.s === "planned" && e.sem && semKey(e.sem) <= semKey(currentSemester()) ? "running" : e?.s || "";
+const phase = (id) => phaseOf(data.modules[id]);
 const numGrade = (g) => {
     const n = parseFloat(String(g || "").replace(",", "."));
     return n >= 1 && n <= 6 ? n : null;
@@ -163,7 +179,7 @@ const numGrade = (g) => {
 function totals() {
     const t = {passed: 0, running: 0, planned: 0, count: 0, gSum: 0, gEcts: 0, gN: 0, gPlain: 0};
     for (const g of catalog.groups) for (const m of g.modules) {
-        const s = st(m.id);
+        const s = phase(m.id);
         if (!s) continue;
         t[s] += m.ects;
         if (s === "passed") {
@@ -184,7 +200,7 @@ function totals() {
 function groupTotals(g) {
     const t = {passed: 0, running: 0, planned: 0};
     for (const m of g.modules) {
-        const s = st(m.id);
+        const s = phase(m.id);
         if (s) t[s] += m.ects;
     }
     if (g.key === "frei") t.passed += +data.credited || 0;
@@ -216,9 +232,20 @@ function matches(m) {
 // Study semesters a challenge/project is offered for (e.g. "HS26: Semester 1/2")
 const semestersText = (m) => m.semesters ? `${catalog.semestersTerm ? `${catalog.semestersTerm}: ` : ""}Semester ${m.semesters.join("/")}` : "";
 
+// m.space: "slug" or [{slug, name}, …] when a module maps to several Spaces
+function spaceLinks(m) {
+    if (!m.space) return null;
+    const list = Array.isArray(m.space) ? m.space : [{slug: m.space}];
+    return el("span", {class: "space-links"}, ...list.map(({slug, name}) => el("a", {
+        class: "space-link", href: SPACES_URL + encodeURIComponent(slug), target: "_blank", rel: "noopener",
+        title: name ? `Space öffnen: ${name}` : "Space öffnen",
+        "aria-label": `${name || m.code}: Space auf Spaces öffnen`, text: "↗",
+    })));
+}
+
 function tileEl(m, {showGroup = false} = {}) {
     const e = data.modules[m.id] || {};
-    const s = e.s || "";
+    const s = phaseOf(e);
     const bits = [`${m.ects} ECTS`];
     if (m.level) bits.push(LEVEL_LABEL[m.level]);
     if (m.semesters) bits.push(`Sem. ${m.semesters.join("/")}`);
@@ -232,11 +259,11 @@ function tileEl(m, {showGroup = false} = {}) {
     return el("div", {class: `tile ${s}${m.level ? ` lvl-${m.level}` : ""}${e.note ? " has-note" : ""}`, "data-id": m.id},
         el("button", {
             class: "main", type: "button",
-            title: `${label}${semInfo ? `\n${semInfo}` : ""}\n${STATUS_LABEL[s]}${e.sem ? ` (${e.sem})` : ""}${e.note ? `\n${e.note}` : ""}\nTippen: Status wechseln`,
-            "aria-label": `${label}, ${m.ects} ECTS, ${STATUS_LABEL[s]}`,
-            onclick: () => cycle(m.id),
+            title: `${label}${semInfo ? `\n${semInfo}` : ""}\n${STATUS_LABEL[s]}${e.sem ? ` (${e.sem})` : ""}${e.note ? `\n${e.note}` : ""}\nTippen: Details bearbeiten`,
+            "aria-label": `${label}, ${m.ects} ECTS, ${STATUS_LABEL[s]} – bearbeiten`,
+            onclick: () => openModule(m.id),
         }, codeLine, m.name ? el("span", {class: "name", text: m.name}) : null, el("span", {class: "meta", text: bits.join(" · ")})),
-        el("button", {class: "edit", type: "button", title: "Details", "aria-label": `${m.code} bearbeiten`, text: "✎", onclick: () => openModule(m.id)}),
+        spaceLinks(m),
     );
 }
 
@@ -320,10 +347,10 @@ function renderPlan() {
         if (!mods.length && sem !== cur) continue;
         any = true;
         const t = {passed: 0, running: 0, planned: 0};
-        for (const m of mods) t[st(m.id)] += m.ects;
+        for (const m of mods) t[phase(m.id)] += m.ects;
         const sum = t.passed + t.running + t.planned;
         const sub = Object.entries(t).filter(([, v]) => v).map(([k, v]) => `${v} ${STATUS_LABEL[k].toLowerCase()}`);
-        mods.sort((a, b) => STATUS_ORDER.indexOf(st(b.id)) - STATUS_ORDER.indexOf(st(a.id)) || a.code.localeCompare(b.code));
+        mods.sort((a, b) => PHASE_ORDER.indexOf(phase(b.id)) - PHASE_ORDER.indexOf(phase(a.id)) || a.code.localeCompare(b.code));
         const tiles = el("div", {class: "tiles"});
         for (const m of mods) tiles.append(tileEl(m, {showGroup: true}));
         root.append(el("article", {class: `sem${sem === cur ? " current" : ""}`},
@@ -344,27 +371,6 @@ function render() {
 }
 
 /* ---------- Actions ---------- */
-function setStatus(id, s) {
-    const e = {...(data.modules[id] || {})};
-    e.s = s;
-    if (s === "running" && !e.sem) e.sem = currentSemester();
-    if (!s) delete e.s;
-    if (!e.s && !e.g && !e.sem && !e.note) delete data.modules[id];
-    else data.modules[id] = e;
-}
-
-function cycle(id) {
-    const next = STATUS_ORDER[(STATUS_ORDER.indexOf(st(id)) + 1) % STATUS_ORDER.length];
-    setStatus(id, next);
-    scheduleSave();
-    render();
-    const t = document.querySelector(`.tile[data-id="${CSS.escape(id)}"]`);
-    if (t) {
-        t.classList.add("pop");
-        t.querySelector(".main").focus({preventScroll: true});
-    }
-}
-
 function openModule(id) {
     editingId = id;
     const {mod, group} = moduleIndex[id];
@@ -465,8 +471,9 @@ async function runImport() {
         let p = 0, run = 0;
         for (const f of r.found) {
             const prev = data.modules[f.id] || {};
-            const e = {...prev, s: f.s};
+            const e = {...prev, s: f.s === "running" ? "planned" : f.s};
             if (f.sem) e.sem = f.sem;
+            else if (f.s === "running") e.sem = currentSemester();
             if (f.s === "passed" && f.grade) e.g = f.grade;
             data.modules[f.id] = e;
             f.s === "passed" ? p++ : run++;
@@ -541,7 +548,7 @@ async function init() {
         try {
             const d = await api(`/api/users/${encodeURIComponent(user)}`);
             if (d) {
-                data = {modules: d.modules || {}, credited: d.credited || 0};
+                data = {modules: normalizeModules(d.modules), credited: d.credited || 0};
                 render();
             }
         } catch { /* offline */

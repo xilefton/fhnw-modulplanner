@@ -7,8 +7,7 @@
     --soft: #eceee9;
     --passed: #2f9e44;
     --passed-bg: #e3f4e6;
-    --running: #1c7ed6;
-    --running-bg: #e1eefb;
+    --focus: #1c7ed6;
     --planned: #e67700;
     --planned-bg: #fff1dc;
     --lvl-basis: #c6d4f2;
@@ -30,8 +29,7 @@
         --soft: #242a33;
         --passed: #51cf66;
         --passed-bg: #1d3324;
-        --running: #4dabf7;
-        --running-bg: #182a3d;
+        --focus: #4dabf7;
         --planned: #ffa94d;
         --planned-bg: #3a2a16;
         --lvl-basis: #2d4675;
@@ -103,7 +101,7 @@ button {
     border-radius: 9px;
     flex: none;
     background: linear-gradient(var(--passed) 0 0) 0 0 / 50% 50% no-repeat,
-    linear-gradient(var(--running) 0 0) 100% 0 / 50% 50% no-repeat,
+    linear-gradient(var(--focus) 0 0) 100% 0 / 50% 50% no-repeat,
     linear-gradient(var(--planned) 0 0) 0 100% / 50% 50% no-repeat,
     var(--soft);
 }
@@ -241,8 +239,8 @@ input[type=text], input[type=search], input[type=number], select, textarea {
 }
 
 input:focus, select:focus, textarea:focus {
-    border-color: var(--running);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--running) 20%, transparent);
+    border-color: var(--focus);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 20%, transparent);
 }
 
 .primary {
@@ -318,7 +316,7 @@ main#app {
 }
 
 .bar > .running {
-    background: var(--running);
+    background: var(--planned);
 }
 
 .bar > .planned {
@@ -358,8 +356,8 @@ main#app {
 }
 
 .dot.running {
-    background: var(--running);
-    border-color: var(--running);
+    background: var(--planned);
+    border-color: var(--planned);
 }
 
 .dot.planned {
@@ -611,21 +609,28 @@ main#app {
     font-variant-numeric: tabular-nums;
 }
 
-.tile .edit {
-    border: 0;
-    background: transparent;
+.tile .space-links {
+    display: flex;
+    flex-direction: column;
+    padding: 6px 4px 0 0;
+}
+
+.tile .space-link {
+    display: block;
+    padding: 2px 4px;
+    line-height: 1.2;
     color: var(--muted);
-    padding: 0 7px 0 4px;
     font-size: 14px;
-    border-radius: 0 9px 9px 0;
+    text-decoration: none;
+    border-radius: 6px;
     opacity: .55;
 }
 
-.tile:hover .edit, .tile .edit:focus-visible {
+.tile:hover .space-link, .tile .space-link:focus-visible {
     opacity: 1;
 }
 
-.tile .edit:hover {
+.tile .space-link:hover {
     color: var(--ink);
 }
 
@@ -662,11 +667,11 @@ main#app {
 }
 
 .tile.running {
-    background: var(--running-bg);
+    background: var(--planned-bg);
 }
 
 .tile.running::before {
-    background: var(--running);
+    background: var(--planned);
 }
 
 .tile.planned {
@@ -681,16 +686,6 @@ main#app {
 .tile.has-note .code-line::after {
     content: " •";
     color: var(--muted);
-}
-
-.tile.pop {
-    animation: pop .18s ease-out;
-}
-
-@keyframes pop {
-    50% {
-        transform: scale(.95);
-    }
 }
 
 .empty-group {
@@ -726,7 +721,7 @@ main#app {
 }
 
 .sem.current {
-    border-color: var(--running);
+    border-color: var(--focus);
 }
 
 .sem h2 {
@@ -819,7 +814,7 @@ dialog form {
 
 .status-pick {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 6px;
     margin-top: -8px;
 }
@@ -841,12 +836,6 @@ dialog form {
 .status-pick button.active[data-s=planned] {
     background: var(--planned-bg);
     border-color: var(--planned);
-    font-weight: 600;
-}
-
-.status-pick button.active[data-s=running] {
-    background: var(--running-bg);
-    border-color: var(--running);
     font-weight: 600;
 }
 

@@ -71,8 +71,8 @@
         </div>
         <button id="importBtn" class="ghost">Aus Studenthub importieren</button>
     </section>
-    <p class="hint">Tippen wechselt den Status: <i class="dot"></i>offen → <i class="dot planned"></i>geplant → <i class="dot running"></i>laufend → <i class="dot passed"></i>bestanden. <b>✎</b> für Note, Semester und
-        Notiz. Niveau (offene Module): <i class="lvl-swatch basis"></i>Basis <i class="lvl-swatch intermediate"></i>Intermediate <i class="lvl-swatch advanced"></i>Advanced.</p>
+    <p class="hint">Tippen öffnet Status, Note, Semester und Notiz: <i class="dot"></i>offen, <i class="dot planned"></i>geplant, <i class="dot passed"></i>bestanden. Geplante Module im aktuellen oder einem vergangenen Semester gelten als <i class="dot running"></i>laufend.
+        <b>↗</b> öffnet den Space des Moduls. Niveau (offene Module): <i class="lvl-swatch basis"></i>Basis <i class="lvl-swatch intermediate"></i>Intermediate <i class="lvl-swatch advanced"></i>Advanced.</p>
 
     <section id="groupsView" class="groups"></section>
     <section id="planView" class="plan" hidden></section>
@@ -93,7 +93,6 @@
         <div class="status-pick" id="mdStatus">
             <button type="button" data-s="">Offen</button>
             <button type="button" data-s="planned">Geplant</button>
-            <button type="button" data-s="running">Laufend</button>
             <button type="button" data-s="passed">Bestanden</button>
         </div>
         <div class="field-row">
