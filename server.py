@@ -10,6 +10,7 @@ API
   GET /api/users/<name> → stored data (null if unknown)
   PUT /api/users/<name> → save data (JSON body)
 """
+
 import json
 import os
 import re
@@ -69,14 +70,12 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header("Referrer-Policy", "no-referrer")
         self.send_header(
             "Content-Security-Policy",
-            "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; "
-            "script-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+            "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
         )
         super().end_headers()
 
     def list_directory(self, path):  # no directory listings
         self.send_error(HTTPStatus.NOT_FOUND)
-        return None
 
     def log_message(self, fmt, *args):
         print(f"{self.address_string()} - {fmt % args}", flush=True)
@@ -125,7 +124,7 @@ class Handler(SimpleHTTPRequestHandler):
         try:
             data = json.loads(self.rfile.read(length).decode("utf-8"))
             if not isinstance(data, dict):
-                raise ValueError
+                raise TypeError
         except (ValueError, UnicodeDecodeError):
             return self._json(HTTPStatus.BAD_REQUEST, {"error": "Invalid data"})
 
