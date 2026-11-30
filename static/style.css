@@ -122,6 +122,7 @@ button {
 }
 
 .who {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -701,7 +702,8 @@ main#app {
 }
 
 .credit-row input {
-    width: 80px;
+    width: 72px;
+    padding: 7px 9px;
 }
 
 /* ---------- Plan view ---------- */
@@ -850,6 +852,40 @@ dialog form {
     justify-content: flex-end;
     gap: 8px;
     margin-top: 4px;
+}
+
+.profile-panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 20;
+    width: min(300px, calc(100vw - 24px));
+    display: grid;
+    gap: 10px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+}
+
+.profile-panel[hidden] {
+    display: none;
+}
+
+.pf-hint {
+    margin: -4px 0 0;
+    font-size: 12.5px;
+}
+
+.user-btn .chev {
+    font-size: 11px;
+    color: var(--muted);
+    transition: transform .15s;
+}
+
+.user-btn[aria-expanded="true"] .chev {
+    transform: rotate(180deg);
 }
 
 .steps {

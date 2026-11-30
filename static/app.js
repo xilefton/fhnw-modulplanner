@@ -45,19 +45,38 @@ function currentSemester(d = new Date()) {
     return `HS ${y - 1}`;              // January still belongs to HS
 }
 
-function semesterList() {
-    const list = [];
-    for (let y = 2024; y <= 2029; y++) {
-        list.push(`FS ${y}`);
-        list.push(`HS ${y}`);
-    }
-    return list.filter((s) => s !== "FS 2024");
-}
+const DEFAULT_FIRST_SEMESTER = "HS 2024";  // default 1st study semester (per person in the profile)
+const MAX_SEMESTERS = 10;
 
 const semKey = (s) => {
     const m = /^(FS|HS) (\d{4})$/.exec(s || "");
     return m ? +m[2] * 2 + (m[1] === "HS" ? 1 : 0) : 99999;
 };
+const semFromKey = (k) => `${k % 2 ? "HS" : "FS"} ${Math.floor(k / 2)}`;
+const isSem = (s) => semKey(s) !== 99999;
+
+const firstSemester = () => (isSem(data?.start) ? data.start : DEFAULT_FIRST_SEMESTER);
+
+// Personal study semester number: first semester = 1, the next = 2, …
+const semNo = (s) => semKey(s) - semKey(firstSemester()) + 1;
+const semLabel = (s, short = false) => {
+    const n = semNo(s);
+    if (n < 1) return s;
+    return short ? `${s} (${n}. Sem.)` : `${s} · ${n}. Semester`;
+};
+
+// The personal study semesters 1–10
+function semesterList() {
+    const k0 = semKey(firstSemester());
+    return Array.from({length: MAX_SEMESTERS}, (_, i) => semFromKey(k0 + i));
+}
+
+// Choices for the first semester: HS 2023 up to the next semester
+function startSemesterChoices() {
+    const list = [];
+    for (let k = semKey("HS 2023"); k <= semKey(currentSemester()) + 1; k++) list.push(semFromKey(k));
+    return list;
+}
 
 // Legacy data: the former "running" status is now "planned" with a semester
 function normalizeModules(modules = {}) {
@@ -112,7 +131,7 @@ async function save() {
         await api(`/api/users/${encodeURIComponent(user)}`, {
             method: "PUT",
             headers: {"Content-Type": "application/json"},
-            body: JSON.stringify({modules: data.modules, credited: data.credited || 0}),
+            body: JSON.stringify({modules: data.modules, credited: data.credited || 0, ...(data.start ? {start: data.start} : {})}),
         });
         dirty = false;
         setSaveState("Gespeichert ✓");
@@ -122,6 +141,8 @@ async function save() {
         saveTimer = setTimeout(save, 4000);
     }
 }
+
+const fromServer = (d) => ({modules: normalizeModules(d?.modules), credited: d?.credited || 0, start: isSem(d?.start) ? d.start : ""});
 
 /* ---------- Login ---------- */
 async function showLogin() {
@@ -148,7 +169,7 @@ async function login(name) {
     try {
         const d = await api(`/api/users/${encodeURIComponent(name)}`);
         user = d?.name || name;
-        data = {modules: normalizeModules(d?.modules), credited: d?.credited || 0};
+        data = fromServer(d);
     } catch {
         alert("Server nicht erreichbar.");
         return;
@@ -268,6 +289,8 @@ function tileEl(m, {showGroup = false} = {}) {
 }
 
 function renderSummary() {
+    const ci = $("#creditInput");
+    if (document.activeElement !== ci) ci.value = data.credited || 0;
     const t = totals();
     const total = catalog.totalEcts;
     $("#sumPassed").textContent = t.passed;
@@ -288,10 +311,11 @@ function renderGroups() {
     const root = $("#groupsView");
     root.replaceChildren();
     for (const g of catalog.groups) {
+        if (g.key === "frei") continue;  // credited ECTS are entered in the toolbar
         const t = groupTotals(g);
         const done = g.required > 0 && t.passed >= g.required;
         const mods = g.modules.filter(matches);
-        if (!mods.length && (query || filter !== "all") && g.key !== "frei") continue;
+        if (!mods.length && (query || filter !== "all")) continue;
 
         const sub = [];
         if (t.running) sub.push(`${t.running} laufend`);
@@ -307,22 +331,11 @@ function renderGroups() {
             el("div", {class: "g-sub", text: sub.join(" · ")}),
         );
 
-        if (g.key === "frei") {
-            const input = el("input", {type: "number", min: 0, max: 180, step: 1, value: data.credited || 0, "aria-label": "Angerechnete ECTS"});
-            input.addEventListener("change", () => {
-                data.credited = Math.max(0, Math.min(180, parseInt(input.value, 10) || 0));
-                input.value = data.credited;
-                scheduleSave();
-                renderSummary();
-                renderGroups();
-            });
-            card.append(el("label", {class: "credit-row"}, "Angerechnete ECTS (Gruppenanrechnung)", input));
-        }
         if (mods.length) {
             const tiles = el("div", {class: "tiles"});
             for (const m of mods) tiles.append(tileEl(m));
             card.append(tiles);
-        } else if (g.key !== "frei") {
+        } else {
             card.append(el("p", {class: "empty-group", text: "Keine Treffer."}));
         }
         root.append(card);
@@ -335,15 +348,17 @@ function renderPlan() {
     const cur = currentSemester();
     const buckets = new Map();
     for (const s of semesterList()) buckets.set(s, []);
-    buckets.set("", []);
     for (const g of catalog.groups) for (const m of g.modules) {
         const e = data.modules[m.id];
         if (!e?.s || !matches(m)) continue;
-        const k = buckets.has(e.sem || "") ? (e.sem || "") : "";
+        const k = isSem(e.sem) ? e.sem : "";
+        if (!buckets.has(k)) buckets.set(k, []);
         buckets.get(k).push(m);
     }
+    const order = [...buckets.keys()].sort((a, b) => semKey(a) - semKey(b));  // "" (no semester) sorts last
     let any = false;
-    for (const [sem, mods] of buckets) {
+    for (const sem of order) {
+        const mods = buckets.get(sem);
         if (!mods.length && sem !== cur) continue;
         any = true;
         const t = {passed: 0, running: 0, planned: 0};
@@ -354,7 +369,7 @@ function renderPlan() {
         const tiles = el("div", {class: "tiles"});
         for (const m of mods) tiles.append(tileEl(m, {showGroup: true}));
         root.append(el("article", {class: `sem${sem === cur ? " current" : ""}`},
-            el("h2", {}, sem ? (sem === cur ? `${sem} · aktuell` : sem) : "Ohne Semester", el("small", {text: `${sum} ECTS`})),
+            el("h2", {}, sem ? `${semLabel(sem)}${sem === cur ? " · aktuell" : ""}` : "Ohne Semester", el("small", {text: `${sum} ECTS`})),
             barEl(t, Math.max(sum, 30)),
             el("div", {class: "g-sub", text: sub.join(" · ") || "Noch nichts eingetragen"}),
             mods.length ? tiles : null,
@@ -378,7 +393,10 @@ function openModule(id) {
     $("#mdCode").textContent = mod.name || mod.code;
     $("#mdMeta").textContent = [mod.name ? mod.code : null, group.name, `${mod.ects} ECTS`, LEVEL_LABEL[mod.level], semestersText(mod)].filter(Boolean).join(" · ");
     const sel = $("#mdSem");
-    sel.replaceChildren(el("option", {value: "", text: "–"}), ...semesterList().map((s) => el("option", {value: s, text: s})));
+    const sems = semesterList();
+    if (isSem(e.sem) && !sems.includes(e.sem)) sems.push(e.sem);
+    sems.sort((a, b) => semKey(a) - semKey(b));
+    sel.replaceChildren(el("option", {value: "", text: "–"}), ...sems.map((s) => el("option", {value: s, text: semLabel(s, true)})));
     sel.value = e.sem || "";
     $("#mdGrade").value = e.g || "";
     $("#mdNote").value = e.note || "";
@@ -406,6 +424,17 @@ function commitModule() {
     editingId = null;
     scheduleSave();
     render();
+}
+
+/* ---------- Profile ---------- */
+function toggleProfile(open = $("#profilePanel").hidden) {
+    $("#profilePanel").hidden = !open;
+    $("#profileBtn").setAttribute("aria-expanded", String(open));
+    if (!open) return;
+    const sel = $("#pfStart");
+    sel.replaceChildren(...startSemesterChoices().map((s) => el("option", {value: s, text: s})));
+    if (![...sel.options].some((o) => o.value === firstSemester())) sel.append(el("option", {value: firstSemester(), text: firstSemester()}));
+    sel.value = firstSemester();
 }
 
 /* ---------- Import from Studenthub ---------- */
@@ -501,7 +530,24 @@ async function init() {
         e.preventDefault();
         login($("#nameInput").value);
     });
+    $("#profileBtn").addEventListener("click", () => toggleProfile());
+    // Close the profile panel on a click outside or Escape
+    document.addEventListener("click", (e) => {
+        if (!$("#profilePanel").hidden && !e.target.closest("#profilePanel, #profileBtn")) toggleProfile(false);
+    });
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !$("#profilePanel").hidden) {
+            toggleProfile(false);
+            $("#profileBtn").focus();
+        }
+    });
+    $("#pfStart").addEventListener("change", (e) => {
+        data.start = e.target.value;
+        scheduleSave();
+        render();
+    });
     $("#switchUser").addEventListener("click", async () => {
+        toggleProfile(false);
         if (dirty) {
             clearTimeout(saveTimer);
             await save();
@@ -533,7 +579,15 @@ async function init() {
         editingId = null;
     });
 
+    $("#creditInput").addEventListener("change", (e) => {
+        data.credited = Math.max(0, Math.min(180, parseInt(e.target.value, 10) || 0));
+        e.target.value = data.credited;
+        scheduleSave();
+        render();
+    });
+
     $("#importBtn").addEventListener("click", () => {
+        toggleProfile(false);
         $("#importMsg").textContent = "";
         $("#importText").value = "";
         $("#importFile").value = "";
@@ -548,7 +602,7 @@ async function init() {
         try {
             const d = await api(`/api/users/${encodeURIComponent(user)}`);
             if (d) {
-                data = {modules: normalizeModules(d.modules), credited: d.credited || 0};
+                data = fromServer(d);
                 render();
             }
         } catch { /* offline */

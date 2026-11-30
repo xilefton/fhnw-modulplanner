@@ -20,9 +20,18 @@
     </div>
     <div class="who" id="who" hidden>
         <span class="save-state" id="saveState" aria-live="polite"></span>
-        <button class="user-btn" id="switchUser" title="Person wechseln">
-            <span class="avatar" id="avatar"></span><span id="userName"></span>
+        <button class="user-btn" id="profileBtn" title="Profil" aria-expanded="false" aria-controls="profilePanel">
+            <span class="avatar" id="avatar"></span><span id="userName"></span><span class="chev" aria-hidden="true">▾</span>
         </button>
+        <div class="profile-panel" id="profilePanel" hidden>
+            <label class="field">
+                <span class="field-label">Erstes Semester</span>
+                <select id="pfStart"></select>
+            </label>
+            <p class="muted pf-hint">Ab hier wird gezählt: dieses Semester ist dein 1. Semester.</p>
+            <button type="button" id="importBtn" class="ghost">Aus Studenthub importieren</button>
+            <button type="button" id="switchUser" class="ghost">Person wechseln</button>
+        </div>
     </div>
 </header>
 
@@ -69,7 +78,9 @@
             <button data-f="marked">Markiert</button>
             <button data-f="open">Offen</button>
         </div>
-        <button id="importBtn" class="ghost">Aus Studenthub importieren</button>
+        <label class="credit-row" title="Angerechnete ECTS aus der Gruppenanrechnung">Freie Module
+            <input id="creditInput" type="number" min="0" max="180" step="1" inputmode="numeric" aria-label="Freie Module: angerechnete ECTS"> ECTS
+        </label>
     </section>
     <p class="hint">Tippen öffnet Status, Note, Semester und Notiz: <i class="dot"></i>offen, <i class="dot planned"></i>geplant, <i class="dot passed"></i>bestanden. Geplante Module im aktuellen oder einem vergangenen Semester gelten als <i class="dot running"></i>laufend.
         <b>↗</b> öffnet den Space des Moduls. Niveau (offene Module): <i class="lvl-swatch basis"></i>Basis <i class="lvl-swatch intermediate"></i>Intermediate <i class="lvl-swatch advanced"></i>Advanced.</p>
