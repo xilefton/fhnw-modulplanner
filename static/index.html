@@ -56,7 +56,7 @@
             <div class="bar big-bar" id="totalBar"></div>
             <div class="legend">
                 <span><i class="dot passed"></i>Bestanden <b id="lgPassed">0</b></span>
-                <span><i class="dot running"></i>Laufend <b id="lgRunning">0</b></span>
+                <span title="Geplante Module im aktuellen oder einem vergangenen Semester"><i class="dot running"></i>Laufend <b id="lgRunning">0</b></span>
                 <span><i class="dot planned"></i>Geplant <b id="lgPlanned">0</b></span>
                 <span class="muted">Offen <b id="lgOpen">0</b></span>
             </div>
@@ -82,8 +82,20 @@
             <input id="creditInput" type="number" min="0" max="180" step="1" inputmode="numeric" aria-label="Freie Module: angerechnete ECTS"> ECTS
         </label>
     </section>
-    <p class="hint">Tippen öffnet Status, Note, Semester und Notiz: <i class="dot"></i>offen, <i class="dot planned"></i>geplant, <i class="dot passed"></i>bestanden. Geplante Module im aktuellen oder einem vergangenen Semester gelten als <i class="dot running"></i>laufend.
-        <b>↗</b> öffnet den Space des Moduls. Niveau (offene Module): <i class="lvl-swatch basis"></i>Basis <i class="lvl-swatch intermediate"></i>Intermediate <i class="lvl-swatch advanced"></i>Advanced.</p>
+    <div class="hint">
+        <span class="hint-lvl" title="Farbe der offenen Module">Niveau
+            <span><i class="lvl-swatch basis"></i>Basis</span>
+            <span><i class="lvl-swatch intermediate"></i>Intermediate</span>
+            <span><i class="lvl-swatch advanced"></i>Advanced</span>
+        </span>
+        <button type="button" class="help-btn" id="helpBtn" aria-expanded="false" aria-controls="helpList">Hilfe <span class="chev" aria-hidden="true">▾</span></button>
+    </div>
+    <ul class="help-list" id="helpList" hidden>
+        <li><b>Kachel antippen:</b> Status, Semester, Note und Notiz bearbeiten.</li>
+        <li><b>↗</b> öffnet den Space des Moduls.</li>
+        <li><i class="dot planned"></i><b>Geplant</b> wird zu <i class="dot running"></i><b>laufend</b>, sobald das Semester begonnen hat.</li>
+        <li><b>Profil</b> (oben rechts): erstes Semester, Import aus Studenthub, Person wechseln.</li>
+    </ul>
 
     <section id="groupsView" class="groups"></section>
     <section id="planView" class="plan" hidden></section>

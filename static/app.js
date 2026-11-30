@@ -579,6 +579,12 @@ async function init() {
         editingId = null;
     });
 
+    $("#helpBtn").addEventListener("click", (e) => {
+        const open = $("#helpList").hidden;
+        $("#helpList").hidden = !open;
+        e.currentTarget.setAttribute("aria-expanded", String(open));
+    });
+
     $("#creditInput").addEventListener("change", (e) => {
         data.credited = Math.max(0, Math.min(180, parseInt(e.target.value, 10) || 0));
         e.target.value = data.credited;

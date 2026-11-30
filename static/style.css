@@ -432,9 +432,64 @@ main#app {
 }
 
 .hint {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 16px;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 4px 0 14px;
+}
+
+.hint-lvl {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+}
+
+.help-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12.5px;
+    padding: 4px 2px;
+}
+
+.help-btn:hover {
+    color: var(--ink);
+}
+
+.help-btn .chev {
+    display: inline-block;
+    font-size: 10px;
+    transition: transform .15s;
+}
+
+.help-btn[aria-expanded="true"] .chev {
+    transform: rotate(180deg);
+}
+
+.help-list {
+    margin: -6px 0 14px;
+    padding: 10px 14px 10px 30px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
     font-size: 13px;
     color: var(--muted);
-    margin: 4px 0 16px;
+    display: grid;
+    gap: 4px;
+}
+
+.help-list[hidden] {
+    display: none;
+}
+
+.help-list b {
+    color: var(--ink);
+    font-weight: 600;
 }
 
 .lvl-swatch {
@@ -459,7 +514,7 @@ main#app {
     background: var(--lvl-advanced);
 }
 
-.hint .dot {
+.help-list .dot {
     margin: 0 4px 0 2px;
 }
 
