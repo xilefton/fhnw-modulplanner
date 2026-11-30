@@ -1,5 +1,7 @@
 # FHNW-Modulplanner
 
+![Modulplanner: Modulteppich mit ECTS-Fortschritt pro Modulgruppe](docs/screenshot.png)
+
 ## Setup
 
 Das Projekt verwendet [uv](https://docs.astral.sh/uv/) für Python-Version, virtuelle Umgebung und Dependencies.
@@ -51,9 +53,9 @@ Standardmässig wird der JupyterLab Server hier gestartet: [http://localhost:888
 ### Dependencies verwalten
 
 ```bash
-uv add <paket>            # Laufzeit-Dependency hinzufügen
-uv add --dev <paket>      # Dev-Dependency hinzufügen
-uv remove <paket>         # Dependency entfernen
+uv add <paket>          # Laufzeit-Dependency hinzufügen
+uv add --dev <paket>    # Dev-Dependency hinzufügen
+uv remove <paket>       # Dependency entfernen
 ```
 
 `pyproject.toml` und `uv.lock` danach immer mitcommiten.
@@ -85,6 +87,6 @@ PORT=8090
 ```
 
 ```bash
-uv run --env-file .env server.py # → http://localhost:8090
-uv run tests/smoke_test.py # dieselben Tests wie auf GitHub
+uv run --env-file .env server.py    # → http://localhost:8090
+uv run tests/smoke_test.py          # dieselben Tests wie auf GitHub
 ```
