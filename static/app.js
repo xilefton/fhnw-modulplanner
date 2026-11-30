@@ -1,0 +1,558 @@
+"use strict";
+
+/* =========================================================
+   Modulplanner
+   Status per module: "" (open) | planned | running | passed
+   ========================================================= */
+
+const STATUS_ORDER = ["", "planned", "running", "passed"];
+const STATUS_LABEL = {"": "Offen", planned: "Geplant", running: "Laufend", passed: "Bestanden"};
+const LS_KEY = "modulplanner.name";
+
+let catalog = null;          // from catalog.json
+let moduleIndex = {};        // id -> {mod, group}
+let user = null;             // current name
+let data = null;             // {modules: {id: {s,g,sem,note}}, credited: n}
+let view = "groups";
+let filter = "all";
+let query = "";
+let saveTimer = null;
+let dirty = false;
+let editingId = null;
+
+const $ = (sel) => document.querySelector(sel);
+const el = (tag, attrs = {}, ...children) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+        if (k === "class") n.className = v;
+        else if (k === "text") n.textContent = v;
+        else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+        else if (v !== false && v != null) n.setAttribute(k, v);
+    }
+    for (const c of children) if (c != null) n.append(c);
+    return n;
+};
+
+/* ---------- Semester ---------- */
+function currentSemester(d = new Date()) {
+    const y = d.getFullYear(), m = d.getMonth() + 1;
+    if (m >= 8) return `HS ${y}`;      // autumn semester from August
+    if (m >= 2) return `FS ${y}`;      // spring semester from February
+    return `HS ${y - 1}`;              // January still belongs to HS
+}
+
+function semesterList() {
+    const list = [];
+    for (let y = 2024; y <= 2029; y++) {
+        list.push(`FS ${y}`);
+        list.push(`HS ${y}`);
+    }
+    return list.filter((s) => s !== "FS 2024");
+}
+
+const semKey = (s) => {
+    const m = /^(FS|HS) (\d{4})$/.exec(s || "");
+    return m ? +m[2] * 2 + (m[1] === "HS" ? 1 : 0) : 99999;
+};
+
+/* ---------- Storage ---------- */
+const store = {
+    get() {
+        try {
+            return localStorage.getItem(LS_KEY) || localStorage.getItem("modultracker.name");
+        } catch {
+            return null;
+        }
+    },
+    set(v) {
+        try {
+            v ? localStorage.setItem(LS_KEY, v) : localStorage.removeItem(LS_KEY);
+        } catch { /* ignore */
+        }
+    },
+};
+
+async function api(path, opts) {
+    const r = await fetch(path, opts);
+    if (r.status === 404) return null;
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return r.json();
+}
+
+function setSaveState(text, err = false) {
+    const s = $("#saveState");
+    s.textContent = text;
+    s.classList.toggle("err", err);
+}
+
+function scheduleSave() {
+    dirty = true;
+    setSaveState("Speichere …");
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(save, 500);
+}
+
+async function save() {
+    if (!user || !data) return;
+    try {
+        await api(`/api/users/${encodeURIComponent(user)}`, {
+            method: "PUT",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({modules: data.modules, credited: data.credited || 0}),
+        });
+        dirty = false;
+        setSaveState("Gespeichert ✓");
+    } catch (e) {
+        setSaveState("Nicht gespeichert – neuer Versuch …", true);
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(save, 4000);
+    }
+}
+
+/* ---------- Login ---------- */
+async function showLogin() {
+    user = null;
+    data = null;
+    $("#app").hidden = true;
+    $("#who").hidden = true;
+    $("#login").hidden = false;
+    history.replaceState(null, "", location.pathname);
+    $("#nameInput").value = "";
+    $("#nameInput").focus();
+    const box = $("#knownUsers");
+    box.replaceChildren();
+    try {
+        const users = (await api("/api/users")) || [];
+        for (const u of users) box.append(el("button", {type: "button", class: "chip", text: u.name, onclick: () => login(u.name)}));
+    } catch { /* server unreachable - login still possible */
+    }
+}
+
+async function login(name) {
+    name = name.trim().replace(/\s+/g, " ");
+    if (!name) return;
+    try {
+        const d = await api(`/api/users/${encodeURIComponent(name)}`);
+        user = d?.name || name;
+        data = {modules: d?.modules || {}, credited: d?.credited || 0};
+    } catch {
+        alert("Server nicht erreichbar.");
+        return;
+    }
+    store.set(user);
+    const url = new URL(location.href);
+    url.searchParams.set("u", user);
+    history.replaceState(null, "", url);
+    $("#login").hidden = true;
+    $("#app").hidden = false;
+    $("#who").hidden = false;
+    $("#userName").textContent = user;
+    $("#avatar").textContent = user.split(" ").map((p) => p[0]).slice(0, 2).join("").toUpperCase();
+    setSaveState(Object.keys(data.modules).length ? "Gespeichert ✓" : "Neu");
+    render();
+}
+
+/* ---------- Calculations ---------- */
+const st = (id) => data.modules[id]?.s || "";
+const numGrade = (g) => {
+    const n = parseFloat(String(g || "").replace(",", "."));
+    return n >= 1 && n <= 6 ? n : null;
+};
+
+function totals() {
+    const t = {passed: 0, running: 0, planned: 0, count: 0, gSum: 0, gEcts: 0, gN: 0, gPlain: 0};
+    for (const g of catalog.groups) for (const m of g.modules) {
+        const s = st(m.id);
+        if (!s) continue;
+        t[s] += m.ects;
+        if (s === "passed") {
+            t.count++;
+            const n = numGrade(data.modules[m.id].g);
+            if (n != null) {
+                t.gSum += n * m.ects;
+                t.gEcts += m.ects;
+                t.gPlain += n;
+                t.gN++;
+            }
+        }
+    }
+    t.passed += +data.credited || 0;
+    return t;
+}
+
+function groupTotals(g) {
+    const t = {passed: 0, running: 0, planned: 0};
+    for (const m of g.modules) {
+        const s = st(m.id);
+        if (s) t[s] += m.ects;
+    }
+    if (g.key === "frei") t.passed += +data.credited || 0;
+    return t;
+}
+
+function barEl(t, total) {
+    const bar = el("div", {class: "bar"});
+    const denom = Math.max(total, t.passed + t.running + t.planned, 1);
+    for (const k of ["passed", "running", "planned"]) {
+        if (t[k] > 0) bar.append(el("span", {class: k, style: `width:${(t[k] / denom) * 100}%`, title: `${STATUS_LABEL[k]}: ${t[k]} ECTS`}));
+    }
+    return bar;
+}
+
+/* ---------- Rendering ---------- */
+function matches(m) {
+    const s = st(m.id);
+    if (filter === "marked" && !s) return false;
+    if (filter === "open" && s) return false;
+    if (query) {
+        const note = (data.modules[m.id]?.note || "").toLowerCase();
+        if (!m.code.toLowerCase().includes(query) && !note.includes(query)) return false;
+    }
+    return true;
+}
+
+function tileEl(m, {showGroup = false} = {}) {
+    const e = data.modules[m.id] || {};
+    const s = e.s || "";
+    const bits = [`${m.ects} ECTS`];
+    if (showGroup) bits.unshift(moduleIndex[m.id].group.name.split(/[ -]/)[0]);
+    else if ((s === "running" || s === "planned") && e.sem) bits.push(e.sem.replace(/ 20(\d\d)$/, "$1"));
+    const codeLine = el("span", {class: "code-line"}, el("span", {class: "code", text: m.code}));
+    if (s === "passed" && e.g) codeLine.append(el("b", {class: "grade", text: e.g}));
+
+    return el("div", {class: `tile ${s}${e.note ? " has-note" : ""}`, "data-id": m.id},
+        el("button", {
+            class: "main", type: "button",
+            title: `${m.code} – ${STATUS_LABEL[s]}${e.sem ? ` (${e.sem})` : ""}${e.note ? `\n${e.note}` : ""}\nTippen: Status wechseln`,
+            "aria-label": `${m.code}, ${m.ects} ECTS, ${STATUS_LABEL[s]}`,
+            onclick: () => cycle(m.id),
+        }, codeLine, el("span", {class: "meta", text: bits.join(" · ")})),
+        el("button", {class: "edit", type: "button", title: "Details", "aria-label": `${m.code} bearbeiten`, text: "✎", onclick: () => openModule(m.id)}),
+    );
+}
+
+function renderSummary() {
+    const t = totals();
+    const total = catalog.totalEcts;
+    $("#sumPassed").textContent = t.passed;
+    $("#sumTotal").textContent = total;
+    $("#lgPassed").textContent = t.passed;
+    $("#lgRunning").textContent = t.running;
+    $("#lgPlanned").textContent = t.planned;
+    $("#lgOpen").textContent = Math.max(0, total - t.passed - t.running - t.planned);
+    // Same as Studenthub: unweighted average; ECTS-weighted as tooltip
+    $("#avg").textContent = t.gN ? (t.gPlain / t.gN).toFixed(2) : "–";
+    $("#avg").title = t.gEcts ? `ECTS-gewichtet: ${(t.gSum / t.gEcts).toFixed(2)} · ${t.gN} benotete Module` : "";
+    $("#countPassed").textContent = t.count;
+    $("#totalBar").replaceWith(Object.assign(barEl(t, total), {id: "totalBar"}));
+    $("#totalBar").classList.add("big-bar");
+}
+
+function renderGroups() {
+    const root = $("#groupsView");
+    root.replaceChildren();
+    for (const g of catalog.groups) {
+        const t = groupTotals(g);
+        const done = g.required > 0 && t.passed >= g.required;
+        const mods = g.modules.filter(matches);
+        if (!mods.length && (query || filter !== "all") && g.key !== "frei") continue;
+
+        const sub = [];
+        if (t.running) sub.push(`${t.running} laufend`);
+        if (t.planned) sub.push(`${t.planned} geplant`);
+        if (g.required && t.passed + t.running + t.planned < g.required) sub.push(`noch ${g.required - t.passed - t.running - t.planned} offen`);
+
+        const card = el("article", {class: `group${g.modules.length > 16 ? " wide" : ""}${done ? " done" : ""}`},
+            el("div", {class: "g-head"},
+                el("h2", {text: g.name}),
+                el("span", {class: "g-ects"}, el("b", {text: t.passed}), ` / ${g.required} ECTS`, done ? el("span", {class: "ok", text: "✓"}) : null),
+            ),
+            barEl(t, g.required),
+            el("div", {class: "g-sub", text: sub.join(" · ")}),
+        );
+
+        if (g.key === "frei") {
+            const input = el("input", {type: "number", min: 0, max: 180, step: 1, value: data.credited || 0, "aria-label": "Angerechnete ECTS"});
+            input.addEventListener("change", () => {
+                data.credited = Math.max(0, Math.min(180, parseInt(input.value, 10) || 0));
+                input.value = data.credited;
+                scheduleSave();
+                renderSummary();
+                renderGroups();
+            });
+            card.append(el("label", {class: "credit-row"}, "Angerechnete ECTS (Gruppenanrechnung)", input));
+        }
+        if (mods.length) {
+            const tiles = el("div", {class: "tiles"});
+            for (const m of mods) tiles.append(tileEl(m));
+            card.append(tiles);
+        } else if (g.key !== "frei") {
+            card.append(el("p", {class: "empty-group", text: "Keine Treffer."}));
+        }
+        root.append(card);
+    }
+}
+
+function renderPlan() {
+    const root = $("#planView");
+    root.replaceChildren();
+    const cur = currentSemester();
+    const buckets = new Map();
+    for (const s of semesterList()) buckets.set(s, []);
+    buckets.set("", []);
+    for (const g of catalog.groups) for (const m of g.modules) {
+        const e = data.modules[m.id];
+        if (!e?.s || !matches(m)) continue;
+        const k = buckets.has(e.sem || "") ? (e.sem || "") : "";
+        buckets.get(k).push(m);
+    }
+    let any = false;
+    for (const [sem, mods] of buckets) {
+        if (!mods.length && sem !== cur) continue;
+        any = true;
+        const t = {passed: 0, running: 0, planned: 0};
+        for (const m of mods) t[st(m.id)] += m.ects;
+        const sum = t.passed + t.running + t.planned;
+        const sub = Object.entries(t).filter(([, v]) => v).map(([k, v]) => `${v} ${STATUS_LABEL[k].toLowerCase()}`);
+        mods.sort((a, b) => STATUS_ORDER.indexOf(st(b.id)) - STATUS_ORDER.indexOf(st(a.id)) || a.code.localeCompare(b.code));
+        const tiles = el("div", {class: "tiles"});
+        for (const m of mods) tiles.append(tileEl(m, {showGroup: true}));
+        root.append(el("article", {class: `sem${sem === cur ? " current" : ""}`},
+            el("h2", {}, sem ? (sem === cur ? `${sem} · aktuell` : sem) : "Ohne Semester", el("small", {text: `${sum} ECTS`})),
+            barEl(t, Math.max(sum, 30)),
+            el("div", {class: "g-sub", text: sub.join(" · ") || "Noch nichts eingetragen"}),
+            mods.length ? tiles : null,
+        ));
+    }
+    if (!any) root.append(el("p", {class: "muted", text: "Noch keine Module markiert."}));
+}
+
+function render() {
+    renderSummary();
+    $("#groupsView").hidden = view !== "groups";
+    $("#planView").hidden = view !== "plan";
+    if (view === "groups") renderGroups(); else renderPlan();
+}
+
+/* ---------- Actions ---------- */
+function setStatus(id, s) {
+    const e = {...(data.modules[id] || {})};
+    e.s = s;
+    if (s === "running" && !e.sem) e.sem = currentSemester();
+    if (!s) delete e.s;
+    if (!e.s && !e.g && !e.sem && !e.note) delete data.modules[id];
+    else data.modules[id] = e;
+}
+
+function cycle(id) {
+    const next = STATUS_ORDER[(STATUS_ORDER.indexOf(st(id)) + 1) % STATUS_ORDER.length];
+    setStatus(id, next);
+    scheduleSave();
+    render();
+    const t = document.querySelector(`.tile[data-id="${CSS.escape(id)}"]`);
+    if (t) {
+        t.classList.add("pop");
+        t.querySelector(".main").focus({preventScroll: true});
+    }
+}
+
+function openModule(id) {
+    editingId = id;
+    const {mod, group} = moduleIndex[id];
+    const e = data.modules[id] || {};
+    $("#mdCode").textContent = mod.code;
+    $("#mdMeta").textContent = `${group.name} · ${mod.ects} ECTS`;
+    const sel = $("#mdSem");
+    sel.replaceChildren(el("option", {value: "", text: "–"}), ...semesterList().map((s) => el("option", {value: s, text: s})));
+    sel.value = e.sem || "";
+    $("#mdGrade").value = e.g || "";
+    $("#mdNote").value = e.note || "";
+    markStatusPick(e.s || "");
+    $("#modDialog").showModal();
+}
+
+function markStatusPick(s) {
+    for (const b of $("#mdStatus").children) b.classList.toggle("active", b.dataset.s === s);
+    $("#mdGradeWrap").style.visibility = s === "passed" ? "visible" : "hidden";
+}
+
+function commitModule() {
+    if (!editingId) return;
+    const s = $("#mdStatus .active")?.dataset.s || "";
+    const e = {};
+    if (s) e.s = s;
+    const sem = $("#mdSem").value;
+    if (sem) e.sem = sem;
+    const g = $("#mdGrade").value.trim().replace(",", ".");
+    if (g && s === "passed") e.g = g;
+    const note = $("#mdNote").value.trim();
+    if (note) e.note = note;
+    if (Object.keys(e).length) data.modules[editingId] = e; else delete data.modules[editingId];
+    editingId = null;
+    scheduleSave();
+    render();
+}
+
+/* ---------- Import from Studenthub ---------- */
+function readModuleEl(node) {
+    const text = [...node.childNodes].find((c) => c.nodeType === 3 && c.textContent.trim());
+    const code = text ? text.textContent.trim() : "";
+    const grade = node.querySelector(".grade-attribute")?.textContent.trim() || "";
+    const ects = parseInt(node.querySelector(".ects-attribute")?.textContent, 10);
+    const c = node.classList;
+    const s = c.contains("isPassed") ? "passed" : c.contains("isRunning") ? "running" : c.contains("isFailed") ? "failed" : "";
+    return {code, grade, ects, s};
+}
+
+function parseStudenthub(html) {
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const titles = doc.querySelectorAll("app-modulteppich .module-group-title");
+    if (!titles.length) throw new Error("Keine Module gefunden. Bitte die vollständige Seite (nicht nur den Quelltext) speichern oder das outerHTML kopieren.");
+
+    // Semesters from the timeline (newest semester on top)
+    const semOf = {};
+    for (const sem of doc.querySelectorAll("app-timeline app-semester")) {
+        const m = /(Herbst|Frühlings)semester\s+(\d{4})/.exec(sem.textContent);
+        if (!m) continue;
+        const label = `${m[1] === "Herbst" ? "HS" : "FS"} ${m[2]}`;
+        for (const n of sem.querySelectorAll(".timeline-module")) {
+            const r = readModuleEl(n);
+            const k = `${r.code}|${r.ects}`;
+            if (!semOf[k] && (r.s === "passed" || r.s === "running")) semOf[k] = label;
+        }
+    }
+
+    const found = [];
+    const unknown = [];
+    for (const t of titles) {
+        const gName = t.textContent.trim();
+        const group = catalog.groups.find((g) => g.name === gName);
+        const box = t.closest(".module-group");
+        for (const n of box.querySelectorAll(".modulteppich-module")) {
+            const r = readModuleEl(n);
+            if (r.s !== "passed" && r.s !== "running") continue;
+            const id = group && `${group.key}/${r.code}/${r.ects}`;
+            if (id && moduleIndex[id]) found.push({id, ...r, sem: semOf[`${r.code}|${r.ects}`]});
+            else unknown.push(r.code);
+        }
+    }
+    const cm = /(\d+)\s*ECTS aus Gruppenanrechnung/.exec(doc.body.textContent);
+    return {found, unknown, credited: cm ? +cm[1] : null};
+}
+
+async function runImport() {
+    const msg = $("#importMsg");
+    msg.className = "import-msg";
+    let html = $("#importText").value;
+    const file = $("#importFile").files[0];
+    if (!html.trim() && file) html = await file.text();
+    if (!html.trim()) {
+        msg.textContent = "Bitte zuerst eine Datei wählen oder HTML einfügen.";
+        msg.classList.add("err");
+        return;
+    }
+    try {
+        const r = parseStudenthub(html);
+        let p = 0, run = 0;
+        for (const f of r.found) {
+            const prev = data.modules[f.id] || {};
+            const e = {...prev, s: f.s};
+            if (f.sem) e.sem = f.sem;
+            if (f.s === "passed" && f.grade) e.g = f.grade;
+            data.modules[f.id] = e;
+            f.s === "passed" ? p++ : run++;
+        }
+        if (r.credited != null) data.credited = r.credited;
+        scheduleSave();
+        render();
+        msg.classList.add("ok");
+        msg.textContent = `Übernommen: ${p} bestanden, ${run} laufend` +
+            (r.credited != null ? `, ${r.credited} ECTS angerechnet` : "") + "." +
+            (r.unknown.length ? ` Nicht im Katalog: ${r.unknown.join(", ")}.` : "");
+    } catch (e) {
+        msg.classList.add("err");
+        msg.textContent = e.message;
+    }
+}
+
+/* ---------- Start ---------- */
+async function init() {
+    catalog = await (await fetch("catalog.json")).json();
+    for (const g of catalog.groups) for (const m of g.modules) moduleIndex[m.id] = {mod: m, group: g};
+    $("#studiengang").textContent = catalog.studiengang;
+
+    $("#loginForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        login($("#nameInput").value);
+    });
+    $("#switchUser").addEventListener("click", async () => {
+        if (dirty) {
+            clearTimeout(saveTimer);
+            await save();
+        }
+        store.set(null);
+        showLogin();
+    });
+
+    for (const b of document.querySelectorAll(".tab")) b.addEventListener("click", () => {
+        view = b.dataset.view;
+        document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("active", x === b));
+        render();
+    });
+    for (const b of document.querySelectorAll("#filter button")) b.addEventListener("click", () => {
+        filter = b.dataset.f;
+        document.querySelectorAll("#filter button").forEach((x) => x.classList.toggle("active", x === b));
+        render();
+    });
+    $("#search").addEventListener("input", (e) => {
+        query = e.target.value.trim().toLowerCase();
+        render();
+    });
+
+    for (const b of $("#mdStatus").children) b.addEventListener("click", () => markStatusPick(b.dataset.s));
+    $("#modForm").addEventListener("submit", (e) => {
+        if (e.submitter?.value === "ok") commitModule();
+    });
+    $("#modDialog").addEventListener("close", () => {
+        editingId = null;
+    });
+
+    $("#importBtn").addEventListener("click", () => {
+        $("#importMsg").textContent = "";
+        $("#importText").value = "";
+        $("#importFile").value = "";
+        $("#importDialog").showModal();
+    });
+    $("#importRun").addEventListener("click", runImport);
+    for (const b of document.querySelectorAll("[data-close]")) b.addEventListener("click", () => b.closest("dialog").close());
+
+    // Reload data when returning to the tab (e.g. changed on the phone)
+    document.addEventListener("visibilitychange", async () => {
+        if (document.visibilityState !== "visible" || !user || dirty || $("#modDialog").open) return;
+        try {
+            const d = await api(`/api/users/${encodeURIComponent(user)}`);
+            if (d) {
+                data = {modules: d.modules || {}, credited: d.credited || 0};
+                render();
+            }
+        } catch { /* offline */
+        }
+    });
+    window.addEventListener("beforeunload", (e) => {
+        if (dirty) {
+            save();
+            e.preventDefault();
+        }
+    });
+
+    api("/api/version").then((v) => {
+        if (v) $("#version").textContent = `Modulplanner · Version ${v.version}`;
+    }).catch(() => {
+    });
+
+    const fromUrl = new URLSearchParams(location.search).get("u");
+    const name = fromUrl || store.get();
+    if (name) login(name); else showLogin();
+}
+
+init();

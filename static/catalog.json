@@ -1,0 +1,779 @@
+{
+  "studiengang": "Data Science & Artificial Intelligence 2024 - 2027 Vollzeit",
+  "totalEcts": 180,
+  "groups": [
+    {
+      "key": "ads",
+      "name": "Angewandte Data Science",
+      "required": 11,
+      "modules": [
+        {
+          "id": "ads/oeks/3",
+          "code": "oeks",
+          "ects": 3
+        },
+        {
+          "id": "ads/aml/4",
+          "code": "aml",
+          "ects": 4
+        },
+        {
+          "id": "ads/dlbs/3",
+          "code": "dlbs",
+          "ects": 3
+        },
+        {
+          "id": "ads/ealm/3",
+          "code": "ealm",
+          "ects": 3
+        },
+        {
+          "id": "ads/gds/2",
+          "code": "gds",
+          "ects": 2
+        },
+        {
+          "id": "ads/mss/3",
+          "code": "mss",
+          "ects": 3
+        },
+        {
+          "id": "ads/ngs/3",
+          "code": "ngs",
+          "ects": 3
+        },
+        {
+          "id": "ads/npr/3",
+          "code": "npr",
+          "ects": 3
+        },
+        {
+          "id": "ads/OLads1/3",
+          "code": "OLads1",
+          "ects": 3
+        },
+        {
+          "id": "ads/rsy/4",
+          "code": "rsy",
+          "ects": 4
+        },
+        {
+          "id": "ads/san/4",
+          "code": "san",
+          "ects": 4
+        }
+      ]
+    },
+    {
+      "key": "awk",
+      "name": "Arbeitsweltkompetenz",
+      "required": 10,
+      "modules": [
+        {
+          "id": "awk/smg/2",
+          "code": "smg",
+          "ects": 2
+        },
+        {
+          "id": "awk/pwm/2",
+          "code": "pwm",
+          "ects": 2
+        },
+        {
+          "id": "awk/OLako2/3",
+          "code": "OLako2",
+          "ects": 3
+        },
+        {
+          "id": "awk/OLako1/3",
+          "code": "OLako1",
+          "ects": 3
+        },
+        {
+          "id": "awk/lwk/2",
+          "code": "lwk",
+          "ects": 2
+        },
+        {
+          "id": "awk/lds/2",
+          "code": "lds",
+          "ects": 2
+        },
+        {
+          "id": "awk/lage/2",
+          "code": "lage",
+          "ects": 2
+        },
+        {
+          "id": "awk/kit/3",
+          "code": "kit",
+          "ects": 3
+        },
+        {
+          "id": "awk/iko/2",
+          "code": "iko",
+          "ects": 2
+        },
+        {
+          "id": "awk/dpo/3",
+          "code": "dpo",
+          "ects": 3
+        },
+        {
+          "id": "awk/col/2",
+          "code": "col",
+          "ects": 2
+        },
+        {
+          "id": "awk/bpo/2",
+          "code": "bpo",
+          "ects": 2
+        }
+      ]
+    },
+    {
+      "key": "cp",
+      "name": "Challenges & Projekte",
+      "required": 42,
+      "modules": [
+        {
+          "id": "cp/OLchp3/3",
+          "code": "OLchp3",
+          "ects": 3
+        },
+        {
+          "id": "cp/OLchp2/3",
+          "code": "OLchp2",
+          "ects": 3
+        },
+        {
+          "id": "cp/OLchp1/3",
+          "code": "OLchp1",
+          "ects": 3
+        },
+        {
+          "id": "cp/ghc/3",
+          "code": "ghc",
+          "ects": 3
+        },
+        {
+          "id": "cp/cich/3",
+          "code": "cich",
+          "ects": 3
+        },
+        {
+          "id": "cp/cwm1/4",
+          "code": "cwm1",
+          "ects": 4
+        },
+        {
+          "id": "cp/pro5D/6",
+          "code": "pro5D",
+          "ects": 6
+        },
+        {
+          "id": "cp/pro4I/6",
+          "code": "pro4I",
+          "ects": 6
+        },
+        {
+          "id": "cp/pro4D/6",
+          "code": "pro4D",
+          "ects": 6
+        },
+        {
+          "id": "cp/pro3I/6",
+          "code": "pro3I",
+          "ects": 6
+        },
+        {
+          "id": "cp/pro3D/6",
+          "code": "pro3D",
+          "ects": 6
+        },
+        {
+          "id": "cp/pro2D/6",
+          "code": "pro2D",
+          "ects": 6
+        },
+        {
+          "id": "cp/prax2/6",
+          "code": "prax2",
+          "ects": 6
+        },
+        {
+          "id": "cp/prax1/6",
+          "code": "prax1",
+          "ects": 6
+        },
+        {
+          "id": "cp/cx6/6",
+          "code": "cx6",
+          "ects": 6
+        },
+        {
+          "id": "cp/cx5/6",
+          "code": "cx5",
+          "ects": 6
+        },
+        {
+          "id": "cp/cx4/6",
+          "code": "cx4",
+          "ects": 6
+        },
+        {
+          "id": "cp/cx3/6",
+          "code": "cx3",
+          "ects": 6
+        },
+        {
+          "id": "cp/cwe1/6",
+          "code": "cwe1",
+          "ects": 6
+        },
+        {
+          "id": "cp/ctg1/6",
+          "code": "ctg1",
+          "ects": 6
+        },
+        {
+          "id": "cp/csp1/6",
+          "code": "csp1",
+          "ects": 6
+        },
+        {
+          "id": "cp/cpei/6",
+          "code": "cpei",
+          "ects": 6
+        },
+        {
+          "id": "cp/cnlp1/6",
+          "code": "cnlp1",
+          "ects": 6
+        },
+        {
+          "id": "cp/cml2/6",
+          "code": "cml2",
+          "ects": 6
+        },
+        {
+          "id": "cp/cml1/6",
+          "code": "cml1",
+          "ects": 6
+        },
+        {
+          "id": "cp/cgml/6",
+          "code": "cgml",
+          "ects": 6
+        },
+        {
+          "id": "cp/ced1/6",
+          "code": "ced1",
+          "ects": 6
+        },
+        {
+          "id": "cp/cdl1/6",
+          "code": "cdl1",
+          "ects": 6
+        },
+        {
+          "id": "cp/cdk1/6",
+          "code": "cdk1",
+          "ects": 6
+        },
+        {
+          "id": "cp/cdas/6",
+          "code": "cdas",
+          "ects": 6
+        },
+        {
+          "id": "cp/cda2/6",
+          "code": "cda2",
+          "ects": 6
+        },
+        {
+          "id": "cp/cda1/6",
+          "code": "cda1",
+          "ects": 6
+        },
+        {
+          "id": "cp/cdps/6",
+          "code": "cdps",
+          "ects": 6
+        },
+        {
+          "id": "cp/cds1/6",
+          "code": "cds1",
+          "ects": 6
+        },
+        {
+          "id": "cp/cde2/6",
+          "code": "cde2",
+          "ects": 6
+        },
+        {
+          "id": "cp/cde1/6",
+          "code": "cde1",
+          "ects": 6
+        },
+        {
+          "id": "cp/ccv1/6",
+          "code": "ccv1",
+          "ects": 6
+        },
+        {
+          "id": "cp/cba1/6",
+          "code": "cba1",
+          "ects": 6
+        },
+        {
+          "id": "cp/cai2/6",
+          "code": "cai2",
+          "ects": 6
+        },
+        {
+          "id": "cp/cai1/6",
+          "code": "cai1",
+          "ects": 6
+        },
+        {
+          "id": "cp/oc1/9",
+          "code": "oc1",
+          "ects": 9
+        },
+        {
+          "id": "cp/bat/12",
+          "code": "bat",
+          "ects": 12
+        }
+      ]
+    },
+    {
+      "key": "da",
+      "name": "Datenanalyse",
+      "required": 15,
+      "modules": [
+        {
+          "id": "da/bda/2",
+          "code": "bda",
+          "ects": 2
+        },
+        {
+          "id": "da/daw/3",
+          "code": "daw",
+          "ects": 3
+        },
+        {
+          "id": "da/eda/4",
+          "code": "eda",
+          "ects": 4
+        },
+        {
+          "id": "da/lire/4",
+          "code": "lire",
+          "ects": 4
+        },
+        {
+          "id": "da/llr/3",
+          "code": "llr",
+          "ects": 3
+        },
+        {
+          "id": "da/mlr/3",
+          "code": "mlr",
+          "ects": 3
+        },
+        {
+          "id": "da/stl/4",
+          "code": "stl",
+          "ects": 4
+        },
+        {
+          "id": "da/spz/3",
+          "code": "spz",
+          "ects": 3
+        },
+        {
+          "id": "da/wer/3",
+          "code": "wer",
+          "ects": 3
+        }
+      ]
+    },
+    {
+      "key": "dvi",
+      "name": "Datenverarbeitung und Infrastruktur",
+      "required": 12,
+      "modules": [
+        {
+          "id": "dvi/cic/3",
+          "code": "cic",
+          "ects": 3
+        },
+        {
+          "id": "dvi/dae/3",
+          "code": "dae",
+          "ects": 3
+        },
+        {
+          "id": "dvi/daw/4",
+          "code": "daw",
+          "ects": 4
+        },
+        {
+          "id": "dvi/ddi/3",
+          "code": "ddi",
+          "ects": 3
+        },
+        {
+          "id": "dvi/gdb/3",
+          "code": "gdb",
+          "ects": 3
+        },
+        {
+          "id": "dvi/git/2",
+          "code": "git",
+          "ects": 2
+        },
+        {
+          "id": "dvi/gbsv/3",
+          "code": "gbsv",
+          "ects": 3
+        },
+        {
+          "id": "dvi/hpc/3",
+          "code": "hpc",
+          "ects": 3
+        },
+        {
+          "id": "dvi/hpcp/3",
+          "code": "hpcp",
+          "ects": 3
+        },
+        {
+          "id": "dvi/idb/2",
+          "code": "idb",
+          "ects": 2
+        },
+        {
+          "id": "dvi/mlops/3",
+          "code": "mlops",
+          "ects": 3
+        },
+        {
+          "id": "dvi/wdb/2",
+          "code": "wdb",
+          "ects": 2
+        }
+      ]
+    },
+    {
+      "key": "dv",
+      "name": "Datenvisualisierung",
+      "required": 4,
+      "modules": [
+        {
+          "id": "dv/gdv/3",
+          "code": "gdv",
+          "ects": 3
+        },
+        {
+          "id": "dv/ivi/2",
+          "code": "ivi",
+          "ects": 2
+        },
+        {
+          "id": "dv/van/2",
+          "code": "van",
+          "ects": 2
+        }
+      ]
+    },
+    {
+      "key": "frei",
+      "name": "Freie Module",
+      "required": 0,
+      "modules": []
+    },
+    {
+      "key": "gww",
+      "name": "Geistes- und Wirtschaftswissenschaften",
+      "required": 14,
+      "modules": [
+        {
+          "id": "gww/ire/2",
+          "code": "ire",
+          "ects": 2
+        },
+        {
+          "id": "gww/dre/2",
+          "code": "dre",
+          "ects": 2
+        },
+        {
+          "id": "gww/bwg/3",
+          "code": "bwg",
+          "ects": 3
+        },
+        {
+          "id": "gww/wiv/2",
+          "code": "wiv",
+          "ects": 2
+        },
+        {
+          "id": "gww/wizu/3",
+          "code": "wizu",
+          "ects": 3
+        },
+        {
+          "id": "gww/sma/3",
+          "code": "sma",
+          "ects": 3
+        },
+        {
+          "id": "gww/rane/3",
+          "code": "rane",
+          "ects": 3
+        },
+        {
+          "id": "gww/pgk/2",
+          "code": "pgk",
+          "ects": 2
+        },
+        {
+          "id": "gww/OLgww3/3",
+          "code": "OLgww3",
+          "ects": 3
+        },
+        {
+          "id": "gww/OLgww2/3",
+          "code": "OLgww2",
+          "ects": 3
+        },
+        {
+          "id": "gww/OLgww1/3",
+          "code": "OLgww1",
+          "ects": 3
+        },
+        {
+          "id": "gww/nms/3",
+          "code": "nms",
+          "ects": 3
+        },
+        {
+          "id": "gww/ink/2",
+          "code": "ink",
+          "ects": 2
+        },
+        {
+          "id": "gww/goek/3",
+          "code": "goek",
+          "ects": 3
+        },
+        {
+          "id": "gww/gki/3",
+          "code": "gki",
+          "ects": 3
+        },
+        {
+          "id": "gww/ere/2",
+          "code": "ere",
+          "ects": 2
+        },
+        {
+          "id": "gww/eim/2",
+          "code": "eim",
+          "ects": 2
+        },
+        {
+          "id": "gww/dei/4",
+          "code": "dei",
+          "ects": 4
+        },
+        {
+          "id": "gww/dtds/2",
+          "code": "dtds",
+          "ects": 2
+        },
+        {
+          "id": "gww/dgm/2",
+          "code": "dgm",
+          "ects": 2
+        },
+        {
+          "id": "gww/dlea/2",
+          "code": "dlea",
+          "ects": 2
+        },
+        {
+          "id": "gww/bmis/3",
+          "code": "bmis",
+          "ects": 3
+        }
+      ]
+    },
+    {
+      "key": "inf",
+      "name": "Informatik und Programmierung",
+      "required": 10,
+      "modules": [
+        {
+          "id": "inf/cth/3",
+          "code": "cth",
+          "ects": 3
+        },
+        {
+          "id": "inf/ealg/3",
+          "code": "ealg",
+          "ects": 3
+        },
+        {
+          "id": "inf/gpr/3",
+          "code": "gpr",
+          "ects": 3
+        },
+        {
+          "id": "inf/kip/3",
+          "code": "kip",
+          "ects": 3
+        },
+        {
+          "id": "inf/ofp/2",
+          "code": "ofp",
+          "ects": 2
+        },
+        {
+          "id": "inf/prr/3",
+          "code": "prr",
+          "ects": 3
+        },
+        {
+          "id": "inf/sko/3",
+          "code": "sko",
+          "ects": 3
+        },
+        {
+          "id": "inf/wet/2",
+          "code": "wet",
+          "ects": 2
+        },
+        {
+          "id": "inf/wet/3",
+          "code": "wet",
+          "ects": 3
+        }
+      ]
+    },
+    {
+      "key": "kom",
+      "name": "Kommunikation",
+      "required": 9,
+      "modules": [
+        {
+          "id": "kom/wiar/2",
+          "code": "wiar",
+          "ects": 2
+        },
+        {
+          "id": "kom/vsr/3",
+          "code": "vsr",
+          "ects": 3
+        },
+        {
+          "id": "kom/std/2",
+          "code": "std",
+          "ects": 2
+        },
+        {
+          "id": "kom/pra/3",
+          "code": "pra",
+          "ects": 3
+        },
+        {
+          "id": "kom/gsr/3",
+          "code": "gsr",
+          "ects": 3
+        },
+        {
+          "id": "kom/dko/2",
+          "code": "dko",
+          "ects": 2
+        }
+      ]
+    },
+    {
+      "key": "ml",
+      "name": "Machine Learning",
+      "required": 7,
+      "modules": [
+        {
+          "id": "ml/del/3",
+          "code": "del",
+          "ects": 3
+        },
+        {
+          "id": "ml/eai/3",
+          "code": "eai",
+          "ects": 3
+        },
+        {
+          "id": "ml/gml/6",
+          "code": "gml",
+          "ects": 6
+        },
+        {
+          "id": "ml/rle/2",
+          "code": "rle",
+          "ects": 2
+        },
+        {
+          "id": "ml/vdl/3",
+          "code": "vdl",
+          "ects": 3
+        }
+      ]
+    },
+    {
+      "key": "math",
+      "name": "Mathematische Kompetenzen",
+      "required": 12,
+      "modules": [
+        {
+          "id": "math/ala/3",
+          "code": "ala",
+          "ects": 3
+        },
+        {
+          "id": "math/gan/3",
+          "code": "gan",
+          "ects": 3
+        },
+        {
+          "id": "math/gla/3",
+          "code": "gla",
+          "ects": 3
+        },
+        {
+          "id": "math/koma/3",
+          "code": "koma",
+          "ects": 3
+        },
+        {
+          "id": "math/mag/3",
+          "code": "mag",
+          "ects": 3
+        },
+        {
+          "id": "math/oml/3",
+          "code": "oml",
+          "ects": 3
+        },
+        {
+          "id": "math/vta/3",
+          "code": "vta",
+          "ects": 3
+        }
+      ]
+    }
+  ]
+}

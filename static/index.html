@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Modulplanner</title>
+    <meta name="theme-color" content="#1f2a37">
+    <link rel="icon"
+          href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232f9e44'/><path d='M9 17l5 5 9-11' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <div>
+            <h1>Modulplanner</h1>
+            <p class="sub" id="studiengang"></p>
+        </div>
+    </div>
+    <div class="who" id="who" hidden>
+        <span class="save-state" id="saveState" aria-live="polite"></span>
+        <button class="user-btn" id="switchUser" title="Person wechseln">
+            <span class="avatar" id="avatar"></span><span id="userName"></span>
+        </button>
+    </div>
+</header>
+
+<!-- Login -->
+<main id="login" class="login" hidden>
+    <form class="login-card" id="loginForm">
+        <h2>Wie heisst du?</h2>
+        <p class="muted">Deine Module werden unter deinem Namen gespeichert. Gleicher Name auf einem anderen Gerät = gleiche Daten.</p>
+        <div class="login-row">
+            <input id="nameInput" type="text" autocomplete="name" placeholder="Vorname Nachname" required maxlength="80">
+            <button type="submit" class="primary">Los</button>
+        </div>
+        <div id="knownUsers" class="known"></div>
+    </form>
+</main>
+
+<!-- App -->
+<main id="app" hidden>
+    <section class="summary">
+        <div class="summary-main">
+            <div class="big"><span id="sumPassed">0</span><span class="of">/ <span id="sumTotal">180</span> ECTS</span></div>
+            <div class="bar big-bar" id="totalBar"></div>
+            <div class="legend">
+                <span><i class="dot passed"></i>Bestanden <b id="lgPassed">0</b></span>
+                <span><i class="dot running"></i>Laufend <b id="lgRunning">0</b></span>
+                <span><i class="dot planned"></i>Geplant <b id="lgPlanned">0</b></span>
+                <span class="muted">Offen <b id="lgOpen">0</b></span>
+            </div>
+        </div>
+        <div class="summary-side">
+            <div class="kpi"><span class="kpi-label">Notenschnitt</span><span class="kpi-val" id="avg">–</span></div>
+            <div class="kpi"><span class="kpi-label">Module bestanden</span><span class="kpi-val" id="countPassed">0</span></div>
+        </div>
+    </section>
+
+    <section class="toolbar">
+        <div class="tabs" role="tablist">
+            <button role="tab" class="tab active" data-view="groups">Modulteppich</button>
+            <button role="tab" class="tab" data-view="plan">Planung</button>
+        </div>
+        <input id="search" type="search" placeholder="Modul suchen …" aria-label="Modul suchen">
+        <div class="seg" id="filter">
+            <button data-f="all" class="active">Alle</button>
+            <button data-f="marked">Markiert</button>
+            <button data-f="open">Offen</button>
+        </div>
+        <button id="importBtn" class="ghost">Aus Studenthub importieren</button>
+    </section>
+    <p class="hint">Tippen wechselt den Status: <i class="dot"></i>offen → <i class="dot planned"></i>geplant → <i class="dot running"></i>laufend → <i class="dot passed"></i>bestanden. <b>✎</b> für Note, Semester und
+        Notiz.</p>
+
+    <section id="groupsView" class="groups"></section>
+    <section id="planView" class="plan" hidden></section>
+    <footer class="foot" id="version"></footer>
+</main>
+
+<!-- Module details -->
+<dialog id="modDialog" class="sheet">
+    <form method="dialog" id="modForm">
+        <header class="sheet-head">
+            <div>
+                <h3 id="mdCode"></h3>
+                <p class="muted" id="mdMeta"></p>
+            </div>
+            <button type="button" class="x" data-close aria-label="Schliessen">×</button>
+        </header>
+        <label class="field-label">Status</label>
+        <div class="status-pick" id="mdStatus">
+            <button type="button" data-s="">Offen</button>
+            <button type="button" data-s="planned">Geplant</button>
+            <button type="button" data-s="running">Laufend</button>
+            <button type="button" data-s="passed">Bestanden</button>
+        </div>
+        <div class="field-row">
+            <label class="field">
+                <span class="field-label">Semester</span>
+                <select id="mdSem"></select>
+            </label>
+            <label class="field" id="mdGradeWrap">
+                <span class="field-label">Note</span>
+                <input id="mdGrade" type="text" inputmode="decimal" placeholder="z.B. 5.3 oder ✓" maxlength="5">
+            </label>
+        </div>
+        <label class="field">
+            <span class="field-label">Notiz</span>
+            <input id="mdNote" type="text" placeholder="z.B. voller Name, Dozent, Prüfungsdatum" maxlength="200">
+        </label>
+        <footer class="sheet-foot">
+            <button value="ok" class="primary">Fertig</button>
+        </footer>
+    </form>
+</dialog>
+
+<!-- Import -->
+<dialog id="importDialog" class="sheet wide">
+    <form method="dialog" id="importForm">
+        <header class="sheet-head">
+            <div>
+                <h3>Aus Studenthub importieren</h3>
+                <p class="muted">Übernimmt bestandene und laufende Module inkl. Noten und Semester. Deine geplanten Module bleiben erhalten.</p>
+            </div>
+            <button type="button" class="x" data-close aria-label="Schliessen">×</button>
+        </header>
+        <ol class="steps">
+            <li>Studenthub öffnen (Modulteppich).</li>
+            <li>Seite speichern mit <b>Strg/Cmd + S</b> → „Webseite, vollständig“ – <i>oder</i> in den Entwicklertools (F12) das <code>&lt;html&gt;</code>-Element rechtsklicken → Kopieren → „outerHTML kopieren“.</li>
+            <li>Datei hier auswählen oder den Code einfügen.</li>
+        </ol>
+        <input type="file" id="importFile" accept=".html,.htm,.txt,text/html,text/plain">
+        <textarea id="importText" rows="5" placeholder="… oder HTML hier einfügen"></textarea>
+        <p id="importMsg" class="import-msg" aria-live="polite"></p>
+        <footer class="sheet-foot">
+            <button value="close" class="ghost">Abbrechen</button>
+            <button type="button" id="importRun" class="primary">Importieren</button>
+        </footer>
+    </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
