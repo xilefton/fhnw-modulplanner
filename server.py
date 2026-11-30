@@ -5,7 +5,7 @@ Serves the web app from /static and stores one JSON file per name
 in the data directory (default: /data).
 
 API
-  GET  /api/version → {"version": "<git-commit>"}
+  GET /api/version → {"version": "<git-commit>"}
   GET /api/users → [{"name": ..., "updated": ...}, ...]
   GET /api/users/<name> → stored data (null if unknown)
   PUT /api/users/<name> → save data (JSON body)
@@ -85,7 +85,7 @@ class Handler(SimpleHTTPRequestHandler):
         path = urlparse(self.path).path
 
         if path == "/api/version":
-            return self._json(HTTPStatus.OK, {"version": APP_VERSION})
+            self._json(HTTPStatus.OK, {"version": APP_VERSION})
 
         if path == "/api/users":
             users = []
@@ -99,17 +99,17 @@ class Handler(SimpleHTTPRequestHandler):
                 except (OSError, json.JSONDecodeError):
                     continue
             users.sort(key=lambda u: u["name"].lower())
-            return self._json(HTTPStatus.OK, users)
+            self._json(HTTPStatus.OK, users)
 
         if path.startswith("/api/"):
             slug = slugify(self._api_name() or "")
             if not slug:
-                return self._json(HTTPStatus.BAD_REQUEST, {"error": "Invalid name"})
+                self._json(HTTPStatus.BAD_REQUEST, {"error": "Invalid name"})
             try:
                 with open(user_path(slug), encoding="utf-8") as f:
-                    return self._json(HTTPStatus.OK, json.load(f))
+                    self._json(HTTPStatus.OK, json.load(f))
             except FileNotFoundError:
-                return self._json(HTTPStatus.OK, None)  # new name, no data yet
+                self._json(HTTPStatus.OK, None)  # new name, no data yet
 
         return super().do_GET()
 
@@ -117,16 +117,16 @@ class Handler(SimpleHTTPRequestHandler):
         name = self._api_name()
         slug = slugify(name or "")
         if not slug:
-            return self._json(HTTPStatus.BAD_REQUEST, {"error": "Invalid name"})
+            self._json(HTTPStatus.BAD_REQUEST, {"error": "Invalid name"})
         length = int(self.headers.get("Content-Length") or 0)
         if length <= 0 or length > MAX_BODY:
-            return self._json(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, {"error": "Invalid size"})
+            self._json(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, {"error": "Invalid size"})
         try:
             data = json.loads(self.rfile.read(length).decode("utf-8"))
             if not isinstance(data, dict):
                 raise TypeError
         except (ValueError, UnicodeDecodeError):
-            return self._json(HTTPStatus.BAD_REQUEST, {"error": "Invalid data"})
+            self._json(HTTPStatus.BAD_REQUEST, {"error": "Invalid data"})
 
         data["name"] = name[:80]
         data["updated"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
@@ -135,7 +135,7 @@ class Handler(SimpleHTTPRequestHandler):
             with open(tmp, "w", encoding="utf-8") as f:
                 json.dump(data, f, ensure_ascii=False, indent=1)
             os.replace(tmp, user_path(slug))
-        return self._json(HTTPStatus.OK, {"ok": True, "updated": data["updated"]})
+        self._json(HTTPStatus.OK, {"ok": True, "updated": data["updated"]})
 
 
 if __name__ == "__main__":
