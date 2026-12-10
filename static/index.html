@@ -59,6 +59,7 @@
                 <span title="Geplante Module im aktuellen oder einem vergangenen Semester"><i class="dot running"></i>Laufend <b id="lgRunning">0</b></span>
                 <span><i class="dot planned"></i>Geplant <b id="lgPlanned">0</b></span>
                 <span class="muted">Offen <b id="lgOpen">0</b></span>
+                <span title="Zählt nicht zu den ECTS"><i class="dot excluded"></i>Ausgeschlossen <b id="lgExcluded">0</b></span>
             </div>
         </div>
         <div class="summary-side">
@@ -94,6 +95,7 @@
         <li><b>Kachel antippen:</b> Status, Semester, Note und Notiz bearbeiten.</li>
         <li><b>↗</b> öffnet den Space des Moduls.</li>
         <li><i class="dot planned"></i><b>Geplant</b> wird zu <i class="dot running"></i><b>laufend</b>, sobald das Semester begonnen hat.</li>
+        <li><i class="dot excluded"></i><b>Ausgeschlossen:</b> Module, die du nicht machen willst, optional mit Semester. Sie zählen nicht zu den ECTS.</li>
         <li><b>Profil</b> (oben rechts): erstes Semester, Import aus Studenthub, Person wechseln.</li>
     </ul>
 
@@ -117,6 +119,7 @@
             <button type="button" data-s="">Offen</button>
             <button type="button" data-s="planned">Geplant</button>
             <button type="button" data-s="passed">Bestanden</button>
+            <button type="button" data-s="excluded">Ausgeschlossen</button>
         </div>
         <div class="field-row">
             <label class="field">

@@ -10,6 +10,8 @@
     --focus: #1c7ed6;
     --planned: #e67700;
     --planned-bg: #fff1dc;
+    --excluded: #e03131;
+    --excluded-bg: #ffe3e3;
     --lvl-basis: #c6d4f2;
     --lvl-intermediate: #d8e2f6;
     --lvl-advanced: #e8eef9;
@@ -32,6 +34,8 @@
         --focus: #4dabf7;
         --planned: #ffa94d;
         --planned-bg: #3a2a16;
+        --excluded: #ff6b6b;
+        --excluded-bg: #3d1f22;
         --lvl-basis: #2d4675;
         --lvl-intermediate: #243555;
         --lvl-advanced: #1e2738;
@@ -364,6 +368,11 @@ main#app {
 .dot.planned {
     background: var(--planned-bg);
     border: 1.5px dashed var(--planned);
+}
+
+.dot.excluded {
+    background: var(--excluded);
+    border-color: var(--excluded);
 }
 
 .summary-side {
@@ -739,6 +748,14 @@ main#app {
     background: var(--planned);
 }
 
+.tile.excluded {
+    background: var(--excluded-bg);
+}
+
+.tile.excluded::before {
+    background: var(--excluded);
+}
+
 .tile.has-note .code-line::after {
     content: " •";
     color: var(--muted);
@@ -871,7 +888,7 @@ dialog form {
 
 .status-pick {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 6px;
     margin-top: -8px;
 }
@@ -899,6 +916,12 @@ dialog form {
 .status-pick button.active[data-s=passed] {
     background: var(--passed-bg);
     border-color: var(--passed);
+    font-weight: 600;
+}
+
+.status-pick button.active[data-s=excluded] {
+    background: var(--excluded-bg);
+    border-color: var(--excluded);
     font-weight: 600;
 }
 

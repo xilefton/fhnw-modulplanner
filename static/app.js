@@ -2,13 +2,14 @@
 
 /* =========================================================
    FHNW-Modulplanner
-   Stored status per module: "" (open) | planned | passed
+   Stored status per module: "" (open) | planned | passed | excluded
    Display phase: a planned module in the current or a past semester
    counts as "running", otherwise (future / no semester) as "planned".
+   Excluded modules may have a semester but never count towards the ECTS.
    ========================================================= */
 
-const PHASE_ORDER = ["", "planned", "running", "passed"];
-const STATUS_LABEL = {"": "Offen", planned: "Geplant", running: "Laufend", passed: "Bestanden"};
+const PHASE_ORDER = ["", "excluded", "planned", "running", "passed"];
+const STATUS_LABEL = {"": "Offen", planned: "Geplant", running: "Laufend", passed: "Bestanden", excluded: "Ausgeschlossen"};
 const LEVEL_LABEL = {basis: "Basis", intermediate: "Intermediate", advanced: "Advanced"};
 const LS_KEY = "modulplanner.name";
 const SPACES_URL = "https://spaces.informatik.fhnw.ch/spaces/";
@@ -189,7 +190,7 @@ async function login(name) {
 
 /* ---------- Calculations ---------- */
 const st = (id) => data.modules[id]?.s || "";
-// Display phase: "" | planned (future / no semester) | running (current or past semester) | passed
+// Display phase: "" | planned (future / no semester) | running (current or past semester) | passed | excluded
 const phaseOf = (e) => e?.s === "planned" && e.sem && semKey(e.sem) <= semKey(currentSemester()) ? "running" : e?.s || "";
 const phase = (id) => phaseOf(data.modules[id]);
 const numGrade = (g) => {
@@ -198,7 +199,7 @@ const numGrade = (g) => {
 };
 
 function totals() {
-    const t = {passed: 0, running: 0, planned: 0, count: 0, gSum: 0, gEcts: 0, gN: 0, gPlain: 0};
+    const t = {passed: 0, running: 0, planned: 0, excluded: 0, count: 0, gSum: 0, gEcts: 0, gN: 0, gPlain: 0};
     for (const g of catalog.groups) for (const m of g.modules) {
         const s = phase(m.id);
         if (!s) continue;
@@ -219,7 +220,7 @@ function totals() {
 }
 
 function groupTotals(g) {
-    const t = {passed: 0, running: 0, planned: 0};
+    const t = {passed: 0, running: 0, planned: 0, excluded: 0};
     for (const m of g.modules) {
         const s = phase(m.id);
         if (s) t[s] += m.ects;
@@ -271,7 +272,7 @@ function tileEl(m, {showGroup = false} = {}) {
     if (m.level) bits.push(LEVEL_LABEL[m.level]);
     if (m.semesters) bits.push(`Sem. ${m.semesters.join("/")}`);
     if (showGroup) bits.unshift(moduleIndex[m.id].group.name.split(/[ -]/)[0]);
-    else if ((s === "running" || s === "planned") && e.sem) bits.push(e.sem.replace(/ 20(\d\d)$/, "$1"));
+    else if (s && s !== "passed" && e.sem) bits.push(e.sem.replace(/ 20(\d\d)$/, "$1"));
     const codeLine = el("span", {class: "code-line"}, el("span", {class: "code", text: m.code}));
     if (s === "passed" && e.g) codeLine.append(el("b", {class: "grade", text: e.g}));
     const label = m.name ? `${m.code} – ${m.name}` : m.code;
@@ -298,6 +299,7 @@ function renderSummary() {
     $("#lgPassed").textContent = t.passed;
     $("#lgRunning").textContent = t.running;
     $("#lgPlanned").textContent = t.planned;
+    $("#lgExcluded").textContent = t.excluded;
     $("#lgOpen").textContent = Math.max(0, total - t.passed - t.running - t.planned);
     // Same as Studenthub: unweighted average; ECTS-weighted as tooltip
     $("#avg").textContent = t.gN ? (t.gPlain / t.gN).toFixed(2) : "–";
@@ -361,7 +363,7 @@ function renderPlan() {
         const mods = buckets.get(sem);
         if (!mods.length && sem !== cur) continue;
         any = true;
-        const t = {passed: 0, running: 0, planned: 0};
+        const t = {passed: 0, running: 0, planned: 0, excluded: 0};
         for (const m of mods) t[phase(m.id)] += m.ects;
         const sum = t.passed + t.running + t.planned;
         const sub = Object.entries(t).filter(([, v]) => v).map(([k, v]) => `${v} ${STATUS_LABEL[k].toLowerCase()}`);
