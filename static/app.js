@@ -439,13 +439,27 @@ function toggleProfile(open = $("#profilePanel").hidden) {
 
 /* ---------- Import from Studenthub ---------- */
 function readModuleEl(node) {
-    const text = [...node.childNodes].find((c) => c.nodeType === 3 && c.textContent.trim());
+    // Older Studenthub versions had the code as a direct text node of the module
+    const text = node.querySelector(".module-label-text") ||
+        [...node.childNodes].find((c) => c.nodeType === 3 && c.textContent.trim());
     const code = text ? text.textContent.trim() : "";
     const grade = node.querySelector(".grade-attribute")?.textContent.trim() || "";
     const ects = parseInt(node.querySelector(".ects-attribute")?.textContent, 10);
     const c = node.classList;
     const s = c.contains("isPassed") ? "passed" : c.contains("isRunning") ? "running" : c.contains("isFailed") ? "failed" : "";
     return {code, grade, ects, s};
+}
+
+// ECTS credited to a whole group; individually credited modules are already in the Modulteppich
+function readCredited(doc) {
+    let sum = 0;
+    for (const n of doc.querySelectorAll("app-angerechnet-timeline .timeline-module")) {
+        const r = readModuleEl(n);
+        if (catalog.groups.some((g) => g.name === r.code)) sum += r.ects || 0;
+    }
+    if (sum) return sum;
+    const m = /(\d+)\s*ECTS aus Gruppenanrechnung/.exec(doc.body.textContent);  // older Studenthub versions
+    return m ? +m[1] : null;
 }
 
 function parseStudenthub(html) {
@@ -480,8 +494,8 @@ function parseStudenthub(html) {
             else unknown.push(r.code);
         }
     }
-    const cm = /(\d+)\s*ECTS aus Gruppenanrechnung/.exec(doc.body.textContent);
-    return {found, unknown, credited: cm ? +cm[1] : null};
+    if (!found.length) throw new Error("Keine bestandenen oder laufenden Module erkannt. Bitte prüfen, ob in Studenthub die Filter „Modul Status“ und „Credits“ aktiv sind. Falls ja, hat sich vermutlich der Aufbau der Seite geändert.");
+    return {found, unknown, credited: readCredited(doc)};
 }
 
 async function runImport() {
