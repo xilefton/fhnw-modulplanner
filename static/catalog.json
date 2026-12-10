@@ -648,6 +648,12 @@
           "code": "rane",
           "ects": 3,
           "name": "Rahmenbedingungen für eine nachhaltige Entwicklung"
+        },
+        {
+          "id": "gww/wima/2",
+          "code": "wima",
+          "ects": 2,
+          "name": "Wissensmanagement"
         }
       ]
     },
