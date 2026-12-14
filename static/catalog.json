@@ -91,14 +91,15 @@
           "code": "lire",
           "ects": 4,
           "name": "Lineare Regression",
-          "level": "intermediate"
+          "level": "intermediate",
+          "space": "lineare-regression"
         },
         {
           "id": "da/daw/3",
           "code": "daw",
           "ects": 3,
           "name": "Data Wrangling",
-          "level": "intermediate",
+          "level": "basis",
           "space": "data-wrangling"
         },
         {
@@ -304,7 +305,8 @@
           "code": "mlops",
           "ects": 3,
           "name": "Machine Learning & AI Operations",
-          "level": "advanced"
+          "level": "advanced",
+          "space": "machine-learning-ai-operations"
         },
         {
           "id": "dvi/hpc/3",
@@ -320,7 +322,8 @@
           "ects": 3,
           "name": "High-Performance Computing in Practice",
           "level": "advanced",
-          "space": "high-performance-computing-in-practice"
+          "space": "high-performance-computing-in-practice",
+          "block": true
         }
       ]
     },
@@ -397,7 +400,9 @@
           "code": "ealm",
           "ects": 3,
           "name": "Entwicklung von Anwendungen mit Large Language Models",
-          "level": "intermediate"
+          "level": "intermediate",
+          "space": "entwicklung-von-anwendungen-mit-large-language-models",
+          "block": true
         },
         {
           "id": "ads/mss/3",
@@ -641,7 +646,8 @@
           "code": "dlea",
           "ects": 2,
           "name": "Data Leadership",
-          "level": "intermediate"
+          "level": "intermediate",
+          "space": "data-leadership"
         },
         {
           "id": "gww/rane/3",
@@ -805,7 +811,8 @@
         {
           "id": "cp/cdk1/6",
           "code": "cdk1",
-          "ects": 6
+          "ects": 6,
+          "space": "klimadaten-challenge"
         },
         {
           "id": "cp/pro3I/6",
@@ -821,12 +828,21 @@
           "id": "cp/ctg1/6",
           "code": "ctg1",
           "ects": 6,
-          "name": "Digital Atlas of Swiss Food Culture",
+          "name": "Digital Atlas of Swiss Food Culture / Biodiversifizierungs-Challenge",
           "semesters": [
             3,
             5
           ],
-          "space": "digital-atlas-of-swiss-food-culture"
+          "space": [
+            {
+              "slug": "digital-atlas-of-swiss-food-culture",
+              "name": "Digital Atlas of Swiss Food Culture"
+            },
+            {
+              "slug": "biodiversifizierungs-challenge",
+              "name": "Biodiversifizierungs-Challenge"
+            }
+          ]
         },
         {
           "id": "cp/cwe1/6",
@@ -836,7 +852,8 @@
         {
           "id": "cp/cml1/6",
           "code": "cml1",
-          "ects": 6
+          "ects": 6,
+          "space": "seeing-cognitive-impairments-in-data"
         },
         {
           "id": "cp/cml2/6",
@@ -1030,7 +1047,8 @@
         {
           "id": "cp/cai2/6",
           "code": "cai2",
-          "ects": 6
+          "ects": 6,
+          "space": "tokenomics-challenge-technological-foundations-of-the-ai-boom"
         },
         {
           "id": "cp/cai1/6",

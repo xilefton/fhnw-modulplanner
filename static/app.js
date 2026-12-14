@@ -11,6 +11,7 @@
 const PHASE_ORDER = ["", "excluded", "planned", "running", "passed"];
 const STATUS_LABEL = {"": "Offen", planned: "Geplant", running: "Laufend", passed: "Bestanden", excluded: "Ausgeschlossen"};
 const LEVEL_LABEL = {basis: "Basis", intermediate: "Intermediate", advanced: "Advanced"};
+const BLOCK_LABEL = "Block";
 const LS_KEY = "modulplanner.name";
 const SPACES_URL = "https://spaces.informatik.fhnw.ch/spaces/";
 
@@ -270,9 +271,12 @@ function tileEl(m, {showGroup = false} = {}) {
     const s = phaseOf(e);
     const bits = [`${m.ects} ECTS`];
     if (m.level) bits.push(LEVEL_LABEL[m.level]);
+    if (m.block) bits.push(BLOCK_LABEL);
     if (m.semesters) bits.push(`Sem. ${m.semesters.join("/")}`);
     if (showGroup) bits.unshift(moduleIndex[m.id].group.name.split(/[ -]/)[0]);
     else if (s && s !== "passed" && e.sem) bits.push(e.sem.replace(/ 20(\d\d)$/, "$1"));
+    // Wrap only between items: spaces inside an item and before "·" are non-breaking
+    const metaText = bits.map((b) => b.replace(/ /g, "\u00a0")).join("\u00a0· ");
     const codeLine = el("span", {class: "code-line"}, el("span", {class: "code", text: m.code}));
     if (s === "passed" && e.g) codeLine.append(el("b", {class: "grade", text: e.g}));
     const label = m.name ? `${m.code} – ${m.name}` : m.code;
@@ -284,7 +288,7 @@ function tileEl(m, {showGroup = false} = {}) {
             title: `${label}${semInfo ? `\n${semInfo}` : ""}\n${STATUS_LABEL[s]}${e.sem ? ` (${e.sem})` : ""}${e.note ? `\n${e.note}` : ""}\nTippen: Details bearbeiten`,
             "aria-label": `${label}, ${m.ects} ECTS, ${STATUS_LABEL[s]} – bearbeiten`,
             onclick: () => openModule(m.id),
-        }, codeLine, m.name ? el("span", {class: "name", text: m.name}) : null, el("span", {class: "meta", text: bits.join(" · ")})),
+        }, codeLine, m.name ? el("span", {class: "name", text: m.name}) : null, el("span", {class: "meta", text: metaText})),
         spaceLinks(m),
     );
 }
@@ -393,7 +397,7 @@ function openModule(id) {
     const {mod, group} = moduleIndex[id];
     const e = data.modules[id] || {};
     $("#mdCode").textContent = mod.name || mod.code;
-    $("#mdMeta").textContent = [mod.name ? mod.code : null, group.name, `${mod.ects} ECTS`, LEVEL_LABEL[mod.level], semestersText(mod)].filter(Boolean).join(" · ");
+    $("#mdMeta").textContent = [mod.name ? mod.code : null, group.name, `${mod.ects} ECTS`, LEVEL_LABEL[mod.level], mod.block ? BLOCK_LABEL : null, semestersText(mod)].filter(Boolean).join(" · ");
     const sel = $("#mdSem");
     const sems = semesterList();
     if (isSem(e.sem) && !sems.includes(e.sem)) sems.push(e.sem);
