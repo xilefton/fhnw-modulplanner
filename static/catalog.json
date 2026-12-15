@@ -1,7 +1,6 @@
 {
   "studiengang": "Data Science & Artificial Intelligence",
   "totalEcts": 180,
-  "semestersTerm": "HS26",
   "groups": [
     {
       "key": "math",
@@ -761,28 +760,127 @@
       "required": 42,
       "modules": [
         {
-          "id": "cp/prax1/6",
-          "code": "prax1",
+          "id": "cp/ced1/6",
+          "code": "ced1",
           "ects": 6,
-          "name": "Praxisprojekt",
-          "semesters": [
-            2,
-            3,
-            5
-          ],
-          "space": "praxisprojekt"
+          "name": "Demografie Challenge",
+          "level": "basis",
+          "term": "FS27",
+          "space": "demografie-challenge"
         },
         {
-          "id": "cp/prax2/6",
-          "code": "prax2",
+          "id": "cp/cai2/6",
+          "code": "cai2",
           "ects": 6,
-          "name": "Praxisprojekt",
-          "semesters": [
-            2,
-            3,
-            5
-          ],
-          "space": "praxisprojekt"
+          "name": "Token Economy",
+          "level": "basis",
+          "term": "FS27",
+          "space": "tokenomics-challenge-technological-foundations-of-the-ai-boom"
+        },
+        {
+          "id": "cp/cai1/6",
+          "code": "cai1",
+          "ects": 6,
+          "name": "Agentic AI Challenge",
+          "level": "basis",
+          "term": "FS27",
+          "space": "agentic-ai-challenge"
+        },
+        {
+          "id": "cp/cdk1/6",
+          "code": "cdk1",
+          "ects": 6,
+          "name": "Klimadaten Challenge",
+          "level": "intermediate",
+          "term": "FS27",
+          "space": "klimadaten-challenge"
+        },
+        {
+          "id": "cp/ctg1/6",
+          "code": "ctg1",
+          "ects": 6,
+          "name": "Digital Atlas of Swiss Food Culture / Biodiversifizierungs-Challenge",
+          "level": "intermediate",
+          "term": "FS27",
+          "space": [
+            {
+              "slug": "digital-atlas-of-swiss-food-culture",
+              "name": "Digital Atlas of Swiss Food Culture"
+            },
+            {
+              "slug": "biodiversifizierungs-challenge",
+              "name": "Biodiversifizierungs-Challenge"
+            }
+          ]
+        },
+        {
+          "id": "cp/cnlp1/6",
+          "code": "cnlp1",
+          "ects": 6,
+          "name": "Lost in Switzerland? - Building a GeoGuessr Agent",
+          "level": "intermediate",
+          "term": "FS27",
+          "space": "lost-in-switzerland-building-a-geoguessr-agent"
+        },
+        {
+          "id": "cp/cml1/6",
+          "code": "cml1",
+          "ects": 6,
+          "name": "Seeing cognitive impairments in data",
+          "level": "advanced",
+          "term": "FS27",
+          "space": "seeing-cognitive-impairments-in-data"
+        },
+        {
+          "id": "cp/cdl1/6",
+          "code": "cdl1",
+          "ects": 6,
+          "name": "Sensor-based Activity Recognition",
+          "level": "advanced",
+          "term": "FS27",
+          "space": "sensor-based-activity-recognition"
+        },
+        {
+          "id": "cp/cda2/6",
+          "code": "cda2",
+          "ects": 6,
+          "name": "Prädiktive Direkte Demokratie / Robot Challenge",
+          "term": "FS27",
+          "space": [
+            {
+              "slug": "praediktive-direkte-demokratie",
+              "name": "Prädiktive Direkte Demokratie"
+            },
+            {
+              "slug": "robot-challenge",
+              "name": "Robot Challenge"
+            }
+          ]
+        },
+        {
+          "id": "cp/cx4/6",
+          "code": "cx4",
+          "ects": 6,
+          "name": "Challenge X 4",
+          "term": "FS27",
+          "space": "challenge-x"
+        },
+        {
+          "id": "cp/ghc/3",
+          "code": "ghc",
+          "ects": 3,
+          "name": "Glam Hack Challenge",
+          "term": "FS27",
+          "space": "glam-hack-challenge",
+          "block": true
+        },
+        {
+          "id": "cp/cx6/6",
+          "code": "cx6",
+          "ects": 6,
+          "name": "Challenge X 6",
+          "term": "FS27",
+          "space": "challenge-x"
         },
         {
           "id": "cp/pro2D/6",
@@ -790,9 +888,7 @@
           "ects": 6,
           "name": "Projekt 1 & 2 Data Science",
           "level": "basis",
-          "semesters": [
-            2
-          ],
+          "term": "FS27",
           "space": [
             {
               "slug": "allgemeine-informationen-zu-projekten-pro2d-pro4d",
@@ -809,156 +905,12 @@
           ]
         },
         {
-          "id": "cp/cda1/6",
-          "code": "cda1",
-          "ects": 6
-        },
-        {
-          "id": "cp/cda2/6",
-          "code": "cda2",
-          "ects": 6,
-          "name": "Prädiktive Direkte Demokratie / Robot Challenge",
-          "space": [
-            {
-              "slug": "praediktive-direkte-demokratie",
-              "name": "Prädiktive Direkte Demokratie"
-            },
-            {
-              "slug": "robot-challenge",
-              "name": "Robot Challenge"
-            }
-          ]
-        },
-        {
-          "id": "cp/cdk1/6",
-          "code": "cdk1",
-          "ects": 6,
-          "name": "Klimadaten Challenge",
-          "level": "intermediate",
-          "space": "klimadaten-challenge"
-        },
-        {
-          "id": "cp/pro3I/6",
-          "code": "pro3I",
-          "ects": 6
-        },
-        {
-          "id": "cp/pro4I/6",
-          "code": "pro4I",
-          "ects": 6
-        },
-        {
-          "id": "cp/ctg1/6",
-          "code": "ctg1",
-          "ects": 6,
-          "name": "Digital Atlas of Swiss Food Culture / Biodiversifizierungs-Challenge",
-          "level": "intermediate",
-          "semesters": [
-            3,
-            5
-          ],
-          "space": [
-            {
-              "slug": "digital-atlas-of-swiss-food-culture",
-              "name": "Digital Atlas of Swiss Food Culture"
-            },
-            {
-              "slug": "biodiversifizierungs-challenge",
-              "name": "Biodiversifizierungs-Challenge"
-            }
-          ]
-        },
-        {
-          "id": "cp/cwe1/6",
-          "code": "cwe1",
-          "ects": 6
-        },
-        {
-          "id": "cp/cml1/6",
-          "code": "cml1",
-          "ects": 6,
-          "name": "Seeing cognitive impairments in data",
-          "level": "advanced",
-          "space": "seeing-cognitive-impairments-in-data"
-        },
-        {
-          "id": "cp/cml2/6",
-          "code": "cml2",
-          "ects": 6
-        },
-        {
-          "id": "cp/cx3/6",
-          "code": "cx3",
-          "ects": 6,
-          "name": "Challenge X 3",
-          "semesters": [
-            3,
-            5
-          ],
-          "space": "challenge-x"
-        },
-        {
-          "id": "cp/cx4/6",
-          "code": "cx4",
-          "ects": 6,
-          "name": "Challenge X 4",
-          "space": "challenge-x"
-        },
-        {
-          "id": "cp/cich/3",
-          "code": "cich",
-          "ects": 3,
-          "name": "Climate Justice!? Daten-Challenge: Klima & Gerechtigkeit",
-          "semesters": [
-            2,
-            3,
-            5
-          ],
-          "space": "climate-justice-daten-challenge-klima-gerechtigkeit-blockmodul"
-        },
-        {
-          "id": "cp/ghc/3",
-          "code": "ghc",
-          "ects": 3,
-          "name": "Glam Hack Challenge",
-          "space": "glam-hack-challenge",
-          "block": true
-        },
-        {
-          "id": "cp/cx5/6",
-          "code": "cx5",
-          "ects": 6,
-          "name": "Challenge X 5",
-          "semesters": [
-            3,
-            5
-          ],
-          "space": "challenge-x"
-        },
-        {
-          "id": "cp/cx6/6",
-          "code": "cx6",
-          "ects": 6,
-          "name": "Challenge X 6",
-          "space": "challenge-x"
-        },
-        {
-          "id": "cp/pro3D/6",
-          "code": "pro3D",
-          "ects": 6,
-          "name": "Projekt 3 & 4 Data Science",
-          "semesters": [
-            3,
-            5
-          ],
-          "space": "allgemeine-informationen-zu-projekten-pro2d-pro4d"
-        },
-        {
           "id": "cp/pro4D/6",
           "code": "pro4D",
           "ects": 6,
           "name": "Projekt 3 & 4 Data Science",
           "level": "intermediate",
+          "term": "FS27",
           "space": [
             {
               "slug": "allgemeine-informationen-zu-projekten-pro2d-pro4d",
@@ -975,35 +927,22 @@
           ]
         },
         {
-          "id": "cp/cnlp1/6",
-          "code": "cnlp1",
+          "id": "cp/prax1/6",
+          "code": "prax1",
           "ects": 6,
-          "name": "Lost in Switzerland? - Building a GeoGuessr Agent",
-          "level": "intermediate",
-          "space": "lost-in-switzerland-building-a-geoguessr-agent"
-        },
-        {
-          "id": "cp/ccv1/6",
-          "code": "ccv1",
-          "ects": 6
-        },
-        {
-          "id": "cp/cdl1/6",
-          "code": "cdl1",
-          "ects": 6,
-          "name": "Sensor-based Activity Recognition",
+          "name": "Praxisprojekt",
           "level": "advanced",
-          "space": "sensor-based-activity-recognition"
+          "term": "FS27",
+          "space": "praxisprojekt"
         },
         {
-          "id": "cp/cgml/6",
-          "code": "cgml",
+          "id": "cp/prax2/6",
+          "code": "prax2",
           "ects": 6,
-          "name": "Fraud-Detection using Graphs",
-          "semesters": [
-            5
-          ],
-          "space": "fraud-detection-using-graphs"
+          "name": "Praxisprojekt",
+          "level": "advanced",
+          "term": "FS27",
+          "space": "praxisprojekt"
         },
         {
           "id": "cp/pro5D/6",
@@ -1011,9 +950,7 @@
           "ects": 6,
           "name": "Projekt 5 Data Science",
           "level": "advanced",
-          "semesters": [
-            5
-          ],
+          "term": "FS27",
           "space": "allgemeine-informationen-zum-projekt-pro5d-und-bat"
         },
         {
@@ -1022,10 +959,63 @@
           "ects": 12,
           "name": "Bachelorthesis",
           "level": "advanced",
-          "semesters": [
-            5
-          ],
+          "term": "FS27",
           "space": "allgemeine-informationen-zum-projekt-pro5d-und-bat"
+        },
+        {
+          "id": "cp/ced1/4",
+          "code": "ced1",
+          "ects": 4,
+          "name": "Demografie Challenge",
+          "space": "demografie-challenge"
+        },
+        {
+          "id": "cp/cda1/6",
+          "code": "cda1",
+          "ects": 6
+        },
+        {
+          "id": "cp/cwe1/6",
+          "code": "cwe1",
+          "ects": 6
+        },
+        {
+          "id": "cp/cml2/6",
+          "code": "cml2",
+          "ects": 6
+        },
+        {
+          "id": "cp/cx3/6",
+          "code": "cx3",
+          "ects": 6,
+          "name": "Challenge X 3",
+          "space": "challenge-x"
+        },
+        {
+          "id": "cp/cich/3",
+          "code": "cich",
+          "ects": 3,
+          "name": "Climate Justice!? Daten-Challenge: Klima & Gerechtigkeit",
+          "space": "climate-justice-daten-challenge-klima-gerechtigkeit-blockmodul"
+        },
+        {
+          "id": "cp/cx5/6",
+          "code": "cx5",
+          "ects": 6,
+          "name": "Challenge X 5",
+          "space": "challenge-x"
+        },
+        {
+          "id": "cp/ccv1/6",
+          "code": "ccv1",
+          "ects": 6
+        },
+        {
+          "id": "cp/cgml/6",
+          "code": "cgml",
+          "ects": 6,
+          "name": "Fraud-Detection using Graphs",
+          "space": "fraud-detection-using-graphs"
         },
         {
           "id": "cp/cwm1/4",
@@ -1037,41 +1027,13 @@
           "code": "csp1",
           "ects": 6,
           "name": "Time-series Challenge",
-          "semesters": [
-            3,
-            5
-          ],
           "space": "time-series-challenge"
-        },
-        {
-          "id": "cp/ced1/6",
-          "code": "ced1",
-          "ects": 6,
-          "name": "Demografie Challenge",
-          "level": "basis",
-          "semesters": [
-            1,
-            2
-          ],
-          "space": "demografie-challenge"
-        },
-        {
-          "id": "cp/ced1/4",
-          "code": "ced1",
-          "ects": 4,
-          "name": "Demografie Challenge",
-          "level": "basis",
-          "space": "demografie-challenge"
         },
         {
           "id": "cp/cds1/6",
           "code": "cds1",
           "ects": 6,
           "name": "Balance Energy Price Prediction Challenge",
-          "semesters": [
-            3,
-            5
-          ],
           "space": "balance-energy-price-prediction-challenge"
         },
         {
@@ -1084,10 +1046,6 @@
           "code": "cde1",
           "ects": 6,
           "name": "Cybersecurity Challenge / Vision-based Traffic Monitoring",
-          "semesters": [
-            1,
-            2
-          ],
           "space": [
             {
               "slug": "cybersecurity-challenge",
@@ -1105,29 +1063,26 @@
           "ects": 6
         },
         {
-          "id": "cp/cai2/6",
-          "code": "cai2",
-          "ects": 6,
-          "name": "Token Economy",
-          "level": "basis",
-          "space": "tokenomics-challenge-technological-foundations-of-the-ai-boom"
-        },
-        {
-          "id": "cp/cai1/6",
-          "code": "cai1",
-          "ects": 6,
-          "name": "Agentic AI Challenge",
-          "level": "basis",
-          "semesters": [
-            1,
-            2
-          ],
-          "space": "agentic-ai-challenge"
-        },
-        {
           "id": "cp/oc1/9",
           "code": "oc1",
           "ects": 9
+        },
+        {
+          "id": "cp/pro3I/6",
+          "code": "pro3I",
+          "ects": 6
+        },
+        {
+          "id": "cp/pro4I/6",
+          "code": "pro4I",
+          "ects": 6
+        },
+        {
+          "id": "cp/pro3D/6",
+          "code": "pro3D",
+          "ects": 6,
+          "name": "Projekt 3 & 4 Data Science",
+          "space": "allgemeine-informationen-zu-projekten-pro2d-pro4d"
         }
       ]
     },
