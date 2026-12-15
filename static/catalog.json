@@ -789,10 +789,24 @@
           "code": "pro2D",
           "ects": 6,
           "name": "Projekt 1 & 2 Data Science",
+          "level": "basis",
           "semesters": [
             2
           ],
-          "space": "allgemeine-informationen-zu-projekten-pro2d-pro4d"
+          "space": [
+            {
+              "slug": "allgemeine-informationen-zu-projekten-pro2d-pro4d",
+              "name": "Allgemeine Informationen"
+            },
+            {
+              "slug": "licht-und-zerfall-stabilisatorenwirkung-von-kunststoffen-datenbasiert-bewerten",
+              "name": "Licht und Zerfall – Stabilisatorenwirkung von Kunststoffen datenbasiert bewerten (HTU FHNW)"
+            },
+            {
+              "slug": "pruefaufwand-reduzieren-stichprobenpruefung-bei-medizinalprodukten",
+              "name": "Prüfaufwand reduzieren: Stichprobenprüfung bei Medizinalprodukten (Jabil)"
+            }
+          ]
         },
         {
           "id": "cp/cda1/6",
@@ -803,6 +817,7 @@
           "id": "cp/cda2/6",
           "code": "cda2",
           "ects": 6,
+          "name": "Prädiktive Direkte Demokratie / Robot Challenge",
           "space": [
             {
               "slug": "praediktive-direkte-demokratie",
@@ -818,6 +833,8 @@
           "id": "cp/cdk1/6",
           "code": "cdk1",
           "ects": 6,
+          "name": "Klimadaten Challenge",
+          "level": "intermediate",
           "space": "klimadaten-challenge"
         },
         {
@@ -835,6 +852,7 @@
           "code": "ctg1",
           "ects": 6,
           "name": "Digital Atlas of Swiss Food Culture / Biodiversifizierungs-Challenge",
+          "level": "intermediate",
           "semesters": [
             3,
             5
@@ -859,6 +877,8 @@
           "id": "cp/cml1/6",
           "code": "cml1",
           "ects": 6,
+          "name": "Seeing cognitive impairments in data",
+          "level": "advanced",
           "space": "seeing-cognitive-impairments-in-data"
         },
         {
@@ -881,6 +901,7 @@
           "id": "cp/cx4/6",
           "code": "cx4",
           "ects": 6,
+          "name": "Challenge X 4",
           "space": "challenge-x"
         },
         {
@@ -899,7 +920,9 @@
           "id": "cp/ghc/3",
           "code": "ghc",
           "ects": 3,
-          "space": "glam-hack-challenge"
+          "name": "Glam Hack Challenge",
+          "space": "glam-hack-challenge",
+          "block": true
         },
         {
           "id": "cp/cx5/6",
@@ -916,6 +939,7 @@
           "id": "cp/cx6/6",
           "code": "cx6",
           "ects": 6,
+          "name": "Challenge X 6",
           "space": "challenge-x"
         },
         {
@@ -933,12 +957,29 @@
           "id": "cp/pro4D/6",
           "code": "pro4D",
           "ects": 6,
-          "space": "allgemeine-informationen-zu-projekten-pro2d-pro4d"
+          "name": "Projekt 3 & 4 Data Science",
+          "level": "intermediate",
+          "space": [
+            {
+              "slug": "allgemeine-informationen-zu-projekten-pro2d-pro4d",
+              "name": "Allgemeine Informationen"
+            },
+            {
+              "slug": "auftragswellen-prognostizieren",
+              "name": "Auftragswellen prognostizieren (Jabil)"
+            },
+            {
+              "slug": "computergestuetztes-clustering-industrieller-energieverbraucher-im-kanton-aargau",
+              "name": "Computergestütztes Clustering industrieller Energieverbraucher im Kanton Aargau (BVU des Kantons Aargau)"
+            }
+          ]
         },
         {
           "id": "cp/cnlp1/6",
           "code": "cnlp1",
           "ects": 6,
+          "name": "Lost in Switzerland? - Building a GeoGuessr Agent",
+          "level": "intermediate",
           "space": "lost-in-switzerland-building-a-geoguessr-agent"
         },
         {
@@ -950,6 +991,8 @@
           "id": "cp/cdl1/6",
           "code": "cdl1",
           "ects": 6,
+          "name": "Sensor-based Activity Recognition",
+          "level": "advanced",
           "space": "sensor-based-activity-recognition"
         },
         {
@@ -967,6 +1010,7 @@
           "code": "pro5D",
           "ects": 6,
           "name": "Projekt 5 Data Science",
+          "level": "advanced",
           "semesters": [
             5
           ],
@@ -977,6 +1021,7 @@
           "code": "bat",
           "ects": 12,
           "name": "Bachelorthesis",
+          "level": "advanced",
           "semesters": [
             5
           ],
@@ -1003,10 +1048,19 @@
           "code": "ced1",
           "ects": 6,
           "name": "Demografie Challenge",
+          "level": "basis",
           "semesters": [
             1,
             2
           ],
+          "space": "demografie-challenge"
+        },
+        {
+          "id": "cp/ced1/4",
+          "code": "ced1",
+          "ects": 4,
+          "name": "Demografie Challenge",
+          "level": "basis",
           "space": "demografie-challenge"
         },
         {
@@ -1054,6 +1108,8 @@
           "id": "cp/cai2/6",
           "code": "cai2",
           "ects": 6,
+          "name": "Token Economy",
+          "level": "basis",
           "space": "tokenomics-challenge-technological-foundations-of-the-ai-boom"
         },
         {
@@ -1061,6 +1117,7 @@
           "code": "cai1",
           "ects": 6,
           "name": "Agentic AI Challenge",
+          "level": "basis",
           "semesters": [
             1,
             2
