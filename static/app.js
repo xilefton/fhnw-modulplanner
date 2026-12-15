@@ -18,7 +18,7 @@ const SPACES_URL = "https://spaces.informatik.fhnw.ch/spaces/";
 let catalog = null;          // from catalog.json
 let moduleIndex = {};        // id -> {mod, group}
 let user = null;             // current name
-let data = null;             // {modules: {id: {s,g,sem,note}}, credited: n}
+let data = null;             // {modules: {id: {s,g,sem,note}}, credited: n, groupCredits: {groupKey: n}}
 let view = "groups";
 let filter = "all";
 let query = "";
@@ -133,7 +133,7 @@ async function save() {
         await api(`/api/users/${encodeURIComponent(user)}`, {
             method: "PUT",
             headers: {"Content-Type": "application/json"},
-            body: JSON.stringify({modules: data.modules, credited: data.credited || 0, ...(data.start ? {start: data.start} : {})}),
+            body: JSON.stringify({modules: data.modules, credited: data.credited || 0, groupCredits: data.groupCredits, ...(data.start ? {start: data.start} : {})}),
         });
         dirty = false;
         setSaveState("Gespeichert ✓");
@@ -144,7 +144,7 @@ async function save() {
     }
 }
 
-const fromServer = (d) => ({modules: normalizeModules(d?.modules), credited: d?.credited || 0, start: isSem(d?.start) ? d.start : ""});
+const fromServer = (d) => ({modules: normalizeModules(d?.modules), credited: d?.credited || 0, groupCredits: {...d?.groupCredits}, start: isSem(d?.start) ? d.start : ""});
 
 /* ---------- Login ---------- */
 async function showLogin() {
@@ -190,6 +190,9 @@ async function login(name) {
 }
 
 /* ---------- Calculations ---------- */
+// Credited ECTS without a module: "frei" is the global amount, the others belong to their group
+const creditOf = (g) => +(g.key === "frei" ? data.credited : data.groupCredits[g.key]) || 0;
+const parseCredit = (v) => Math.max(0, Math.min(180, parseInt(v, 10) || 0));
 const st = (id) => data.modules[id]?.s || "";
 // Display phase: "" | planned (future / no semester) | running (current or past semester) | passed | excluded
 const phaseOf = (e) => e?.s === "planned" && e.sem && semKey(e.sem) <= semKey(currentSemester()) ? "running" : e?.s || "";
@@ -216,7 +219,7 @@ function totals() {
             }
         }
     }
-    t.passed += +data.credited || 0;
+    for (const g of catalog.groups) t.passed += creditOf(g);
     return t;
 }
 
@@ -226,7 +229,7 @@ function groupTotals(g) {
         const s = phase(m.id);
         if (s) t[s] += m.ects;
     }
-    if (g.key === "frei") t.passed += +data.credited || 0;
+    t.passed += creditOf(g);
     return t;
 }
 
@@ -313,29 +316,50 @@ function renderSummary() {
     $("#totalBar").classList.add("big-bar");
 }
 
+const groupDone = (g) => g.required > 0 && groupTotals(g).passed >= g.required;
+
+// Name, progress bar and summary of a group card
+function groupTopEl(g) {
+    const t = groupTotals(g);
+    const sub = [];
+    if (t.running) sub.push(`${t.running} laufend`);
+    if (t.planned) sub.push(`${t.planned} geplant`);
+    if (g.required && t.passed + t.running + t.planned < g.required) sub.push(`noch ${g.required - t.passed - t.running - t.planned} offen`);
+    return el("div", {class: "g-top"},
+        el("div", {class: "g-head"},
+            el("h2", {text: g.name}),
+            el("span", {class: "g-ects"}, el("b", {text: t.passed}), ` / ${g.required} ECTS`, groupDone(g) ? el("span", {class: "ok", text: "✓"}) : null),
+        ),
+        barEl(t, g.required),
+        el("div", {class: "g-sub", text: sub.join(" · ")}),
+    );
+}
+
+function groupCreditEl(g) {
+    const input = el("input", {type: "number", min: 0, max: 180, step: 1, inputmode: "numeric", value: creditOf(g), "aria-label": `${g.name}: freie Credits`});
+    input.addEventListener("change", () => {
+        const n = parseCredit(input.value);
+        input.value = n;
+        if (n) data.groupCredits[g.key] = n; else delete data.groupCredits[g.key];
+        scheduleSave();
+        // Update in place: a full render would swallow the click or focus change that ended the input
+        renderSummary();
+        const card = input.closest(".group");
+        card.querySelector(".g-top").replaceWith(groupTopEl(g));
+        card.classList.toggle("done", groupDone(g));
+    });
+    return el("label", {class: "credit-row", title: "Angerechnete ECTS für diese Modulgruppe"}, "Freie Credits", input, "ECTS");
+}
+
 function renderGroups() {
     const root = $("#groupsView");
     root.replaceChildren();
     for (const g of catalog.groups) {
         if (g.key === "frei") continue;  // credited ECTS are entered in the toolbar
-        const t = groupTotals(g);
-        const done = g.required > 0 && t.passed >= g.required;
         const mods = g.modules.filter(matches);
         if (!mods.length && (query || filter !== "all")) continue;
 
-        const sub = [];
-        if (t.running) sub.push(`${t.running} laufend`);
-        if (t.planned) sub.push(`${t.planned} geplant`);
-        if (g.required && t.passed + t.running + t.planned < g.required) sub.push(`noch ${g.required - t.passed - t.running - t.planned} offen`);
-
-        const card = el("article", {class: `group${g.modules.length > 16 ? " wide" : ""}${done ? " done" : ""}`},
-            el("div", {class: "g-head"},
-                el("h2", {text: g.name}),
-                el("span", {class: "g-ects"}, el("b", {text: t.passed}), ` / ${g.required} ECTS`, done ? el("span", {class: "ok", text: "✓"}) : null),
-            ),
-            barEl(t, g.required),
-            el("div", {class: "g-sub", text: sub.join(" · ")}),
-        );
+        const card = el("article", {class: `group${g.modules.length > 16 ? " wide" : ""}${groupDone(g) ? " done" : ""}`}, groupTopEl(g));
 
         if (mods.length) {
             const tiles = el("div", {class: "tiles"});
@@ -344,6 +368,7 @@ function renderGroups() {
         } else {
             card.append(el("p", {class: "empty-group", text: "Keine Treffer."}));
         }
+        card.append(groupCreditEl(g));
         root.append(card);
     }
 }
@@ -456,16 +481,17 @@ function readModuleEl(node) {
     return {code, grade, ects, s};
 }
 
-// ECTS credited to a whole group; individually credited modules are already in the Modulteppich
+// ECTS credited to whole groups as {groupKey: n}; individually credited modules are already in the Modulteppich
 function readCredited(doc) {
-    let sum = 0;
+    const byGroup = {};
     for (const n of doc.querySelectorAll("app-angerechnet-timeline .timeline-module")) {
         const r = readModuleEl(n);
-        if (catalog.groups.some((g) => g.name === r.code)) sum += r.ects || 0;
+        const g = catalog.groups.find((x) => x.name === r.code);
+        if (g && r.ects) byGroup[g.key] = (byGroup[g.key] || 0) + r.ects;
     }
-    if (sum) return sum;
+    if (Object.keys(byGroup).length) return byGroup;
     const m = /(\d+)\s*ECTS aus Gruppenanrechnung/.exec(doc.body.textContent);  // older Studenthub versions
-    return m ? +m[1] : null;
+    return m ? {frei: +m[1]} : null;  // total only, no group given
 }
 
 function parseStudenthub(html) {
@@ -527,12 +553,17 @@ async function runImport() {
             data.modules[f.id] = e;
             f.s === "passed" ? p++ : run++;
         }
-        if (r.credited != null) data.credited = r.credited;
+        if (r.credited) {
+            // Replaces global and group credits together, otherwise they would count twice
+            const {frei = 0, ...groupCredits} = r.credited;
+            data.credited = frei;
+            data.groupCredits = groupCredits;
+        }
         scheduleSave();
         render();
         msg.classList.add("ok");
         msg.textContent = `Übernommen: ${p} bestanden, ${run} laufend` +
-            (r.credited != null ? `, ${r.credited} ECTS angerechnet` : "") + "." +
+            (r.credited ? `, ${Object.values(r.credited).reduce((a, b) => a + b, 0)} ECTS angerechnet` : "") + "." +
             (r.unknown.length ? ` Nicht im Katalog: ${r.unknown.join(", ")}.` : "");
     } catch (e) {
         msg.classList.add("err");
@@ -606,7 +637,7 @@ async function init() {
     });
 
     $("#creditInput").addEventListener("change", (e) => {
-        data.credited = Math.max(0, Math.min(180, parseInt(e.target.value, 10) || 0));
+        data.credited = parseCredit(e.target.value);
         e.target.value = data.credited;
         scheduleSave();
         render();

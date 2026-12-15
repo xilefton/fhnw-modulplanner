@@ -776,6 +776,11 @@ main#app {
     padding: 7px 9px;
 }
 
+.group .credit-row {
+    justify-content: flex-end;
+    margin-top: 12px;
+}
+
 /* ---------- Plan view ---------- */
 .plan {
     display: grid;

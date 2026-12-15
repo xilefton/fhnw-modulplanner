@@ -220,6 +220,12 @@
           "name": "Webtechnologien",
           "level": "intermediate",
           "space": "webtechnologien"
+        },
+        {
+          "id": "inf/apr/2",
+          "code": "apr",
+          "ects": 2,
+          "name": "Algorithmen Programmieren"
         }
       ]
     },
