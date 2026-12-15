@@ -96,6 +96,7 @@
         <li><b>↗</b> öffnet den Space des Moduls.</li>
         <li><i class="dot planned"></i><b>Geplant</b> wird zu <i class="dot running"></i><b>laufend</b>, sobald das Semester begonnen hat.</li>
         <li><i class="dot excluded"></i><b>Ausgeschlossen:</b> Module, die du nicht machen willst, optional mit Semester. Sie zählen nicht zu den ECTS.</li>
+        <li><b>Challenges &amp; Projekte:</b> Jedes Kürzel kannst du einmal machen. Das Angebot wechselt pro Semester: Wähle oben in der Karte ein Semester, um dessen Themen und Niveaus zu sehen. Dein Thema wählst du beim Antippen aus, danach steht es immer auf der Kachel.</li>
         <li><b>Freie Credits:</b> angerechnete ECTS ohne Modul, pro Modulgruppe unten in der Karte. Was zu keiner Gruppe gehört, kommt oben in „Freie Module“.</li>
         <li><b>Profil</b> (oben rechts): erstes Semester, Import aus Studenthub, Person wechseln.</li>
     </ul>
@@ -132,6 +133,12 @@
                 <input id="mdGrade" type="text" inputmode="decimal" placeholder="z.B. 5.3 oder ✓" maxlength="5">
             </label>
         </div>
+        <label class="field" id="mdTopicWrap" hidden>
+            <span class="field-label">Thema</span>
+            <select id="mdTopic"></select>
+        </label>
+        <ul class="md-spaces" id="mdSpaces" aria-label="Spaces der Themen" hidden></ul>
+        <p class="md-hint" id="mdHint" aria-live="polite" hidden></p>
         <label class="field">
             <span class="field-label">Notiz</span>
             <input id="mdNote" type="text" placeholder="z.B. voller Name, Dozent, Prüfungsdatum" maxlength="200">

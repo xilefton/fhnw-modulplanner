@@ -6,6 +6,9 @@
    Display phase: a planned module in the current or a past semester
    counts as "running", otherwise (future / no semester) as "planned".
    Excluded modules may have a semester but never count towards the ECTS.
+
+   Challenges & projects: a code is a slot that can be taken once. What it
+   stands for changes per semester: offers: [{term: "FS27", topics: [{name, space, level}]}]
    ========================================================= */
 
 const PHASE_ORDER = ["", "excluded", "planned", "running", "passed"];
@@ -18,13 +21,14 @@ const SPACES_URL = "https://spaces.informatik.fhnw.ch/spaces/";
 let catalog = null;          // from catalog.json
 let moduleIndex = {};        // id -> {mod, group}
 let user = null;             // current name
-let data = null;             // {modules: {id: {s,g,sem,note}}, credited: n, groupCredits: {groupKey: n}}
+let data = null;             // {modules: {id: {s,g,sem,note,t}}, credited: n, groupCredits: {groupKey: n}}
 let view = "groups";
 let filter = "all";
 let query = "";
 let saveTimer = null;
 let dirty = false;
 let editingId = null;
+let offerTerm = "";          // term whose offer is shown in the challenges card ("" = none)
 
 const $ = (sel) => document.querySelector(sel);
 const el = (tag, attrs = {}, ...children) => {
@@ -88,6 +92,56 @@ function normalizeModules(modules = {}) {
         if (!e.sem) e.sem = currentSemester();
     }
     return modules;
+}
+
+/* ---------- Challenges & projects: offers and topics ---------- */
+const semOfTerm = (t) => t.replace(/^(FS|HS)(\d\d)$/, "$1 20$2");      // "FS27" -> "FS 2027"
+const termOfSem = (s) => (s || "").replace(/^(FS|HS) 20(\d\d)$/, "$1$2");  // "FS 2027" -> "FS27"
+const hasOffers = (g) => g.modules.some((m) => m.offers);
+
+// All terms with a recorded offer, latest first
+const knownTerms = () => [...new Set(catalog.groups.flatMap((g) => g.modules).flatMap((m) => m.offers || []).map((o) => o.term))]
+    .sort((a, b) => semKey(semOfTerm(b)) - semKey(semOfTerm(a)));
+
+const topicsIn = (m, term) => m.offers?.find((o) => o.term === term)?.topics || [];
+
+// Every topic a code has ever stood for, without duplicates
+function allTopics(m) {
+    const bySpace = new Map();
+    for (const t of (m.offers || []).flatMap((o) => o.topics)) if (!bySpace.has(t.space)) bySpace.set(t.space, t);
+    if (!bySpace.size && m.offers && m.space) return [{name: m.name, space: m.space, level: m.level}];
+    return [...bySpace.values()];
+}
+
+// Topics to choose from in a semester; all of them if nothing is recorded for it
+function topicChoices(m, sem) {
+    const offered = topicsIn(m, termOfSem(sem));
+    return offered.length ? offered : allTopics(m);
+}
+
+// The topic of an entry: picked by the person, or the only possible one
+function chosenTopic(m, e) {
+    if (!m.offers) return null;
+    const picked = e?.t && allTopics(m).find((t) => t.space === e.t);
+    if (picked) return picked;
+    const choices = topicChoices(m, e?.sem);
+    return choices.length === 1 ? choices[0] : null;
+}
+
+// Topics on the tile in the challenges card: the person's own pick, otherwise the offer of the term
+function tileTopics(m, e, term) {
+    const offered = topicsIn(m, term);
+    const own = e.t && (offered.find((t) => t.space === e.t) || allTopics(m).find((t) => t.space === e.t));
+    return own && (isTaken(m.id) || !offered.length || offered.includes(own)) ? [own] : offered;
+}
+
+const displayName = (m, e) => (m.offers ? chosenTopic(m, e)?.name : m.name) || "";
+const isTaken = (id) => ["planned", "passed"].includes(st(id));
+
+// Other variant of the same code (e.g. with a former number of ECTS) that is already taken
+function takenVariant(m) {
+    const other = catalog.groups.flatMap((g) => g.modules).find((x) => x.variantOf === m.id || x.id === m.variantOf);
+    return other && isTaken(other.id) ? other : null;
 }
 
 /* ---------- Storage ---------- */
@@ -249,51 +303,96 @@ function matches(m) {
     if (filter === "open" && s) return false;
     if (query) {
         const note = (data.modules[m.id]?.note || "").toLowerCase();
-        const name = (m.name || "").toLowerCase();
+        const name = [m.name, ...allTopics(m).map((t) => t.name)].filter(Boolean).join(" ").toLowerCase();
         if (!m.code.toLowerCase().includes(query) && !name.includes(query) && !note.includes(query)) return false;
     }
     return true;
 }
 
-// Semester a challenge/project is offered in (e.g. "Angebot FS27")
-const termText = (m) => m.term ? `Angebot ${m.term}` : "";
+const spaceLink = (slug, name) => el("a", {
+    class: "space-link", href: SPACES_URL + encodeURIComponent(slug), target: "_blank", rel: "noopener",
+    title: `Space öffnen: ${name}`, "aria-label": `${name}: Space auf Spaces öffnen`, text: "↗",
+});
 
-// m.space: "slug" or [{slug, name}, …] when a module maps to several Spaces
-function spaceLinks(m) {
-    if (!m.space) return null;
-    const list = Array.isArray(m.space) ? m.space : [{slug: m.space}];
-    return el("span", {class: "space-links"}, ...list.map(({slug, name}) => el("a", {
-        class: "space-link", href: SPACES_URL + encodeURIComponent(slug), target: "_blank", rel: "noopener",
-        title: name ? `Space öffnen: ${name}` : "Space öffnen",
-        "aria-label": `${name || m.code}: Space auf Spaces öffnen`, text: "↗",
-    })));
+// Space of the module, or of the chosen topic for challenges and projects
+function spaceLinks(m, e) {
+    const slug = m.offers ? chosenTopic(m, e)?.space : m.space;
+    return slug ? el("span", {class: "space-links"}, spaceLink(slug, displayName(m, e) || m.code)) : null;
 }
 
 function tileEl(m, {showGroup = false} = {}) {
     const e = data.modules[m.id] || {};
     const s = phaseOf(e);
     const bits = [`${m.ects} ECTS`];
-    if (m.level) bits.push(LEVEL_LABEL[m.level]);
+    const name = displayName(m, e);
+    const level = m.offers ? chosenTopic(m, e)?.level : m.level;
+    if (level) bits.push(LEVEL_LABEL[level]);
     if (m.block) bits.push(BLOCK_LABEL);
-    if (m.term) bits.push(termText(m));
     if (showGroup) bits.unshift(moduleIndex[m.id].group.name.split(/[ -]/)[0]);
     else if (s && s !== "passed" && e.sem) bits.push(e.sem.replace(/ 20(\d\d)$/, "$1"));
     // Wrap only between items: spaces inside an item and before "·" are non-breaking
     const metaText = bits.map((b) => b.replace(/ /g, "\u00a0")).join("\u00a0· ");
     const codeLine = el("span", {class: "code-line"}, el("span", {class: "code", text: m.code}));
     if (s === "passed" && e.g) codeLine.append(el("b", {class: "grade", text: e.g}));
-    const label = m.name ? `${m.code} – ${m.name}` : m.code;
-    const termInfo = termText(m);
+    const label = name ? `${m.code} – ${name}` : m.code;
 
-    return el("div", {class: `tile ${s}${m.level ? ` lvl-${m.level}` : ""}${e.note ? " has-note" : ""}`, "data-id": m.id},
+    return el("div", {class: `tile ${s}${level ? ` lvl-${level}` : ""}${e.note ? " has-note" : ""}`, "data-id": m.id},
         el("button", {
             class: "main", type: "button",
-            title: `${label}${termInfo ? `\n${termInfo}` : ""}\n${STATUS_LABEL[s]}${e.sem ? ` (${e.sem})` : ""}${e.note ? `\n${e.note}` : ""}\nTippen: Details bearbeiten`,
+            title: `${label}\n${STATUS_LABEL[s]}${e.sem ? ` (${e.sem})` : ""}${e.note ? `\n${e.note}` : ""}\nTippen: Details bearbeiten`,
             "aria-label": `${label}, ${m.ects} ECTS, ${STATUS_LABEL[s]} – bearbeiten`,
             onclick: () => openModule(m.id),
-        }, codeLine, m.name ? el("span", {class: "name", text: m.name}) : null, el("span", {class: "meta", text: metaText})),
-        spaceLinks(m),
+        }, codeLine, name ? el("span", {class: "name", text: name}) : null, el("span", {class: "meta", text: metaText})),
+        spaceLinks(m, e),
     );
+}
+
+// Tile of a challenge/project code: code and ECTS, plus topics and levels once there are any to show
+function slotEl(m, term) {
+    const e = data.modules[m.id] || {};
+    const s = phaseOf(e);
+    const topics = tileTopics(m, e, term);
+    const taken = isTaken(m.id) ? null : takenVariant(m);
+
+    // One common level tints the whole tile, different levels tint their own topic
+    const mixed = new Set(topics.map((t) => t.level)).size > 1;
+    const level = mixed ? null : topics[0]?.level;
+    const bits = [`${m.ects} ECTS`];
+    if (level) bits.push(LEVEL_LABEL[level]);
+    if (m.block && topics.length) bits.push(BLOCK_LABEL);
+    const state = taken ? `Belegt mit ${taken.ects} ECTS` : s && [STATUS_LABEL[s], termOfSem(e.sem)].filter(Boolean).join(" ");
+    const label = [m.code, topics.map((t) => t.name).join(", ")].filter(Boolean).join(" – ");
+
+    return el("div", {class: `tile slot ${s}${level ? ` lvl-${level}` : ""}${e.note ? " has-note" : ""}${taken ? " locked" : ""}`, "data-id": m.id},
+        el("div", {class: "code-line"},
+            el("button", {
+                class: "code", type: "button", text: m.code, title: e.note || null, onclick: () => openModule(m.id),
+                "aria-label": `${label}, ${m.ects} ECTS, ${state || STATUS_LABEL[""]} – bearbeiten`,
+            }),
+            state ? el("span", {class: "state"}, state, s === "passed" && e.g ? el("b", {class: "grade", text: e.g}) : null) : null),
+        ...topics.map((t) => el("div", {class: `topic${mixed && t.level ? ` lvl-${t.level}` : ""}`},
+            el("span", {text: mixed && t.level ? `${t.name} · ${LEVEL_LABEL[t.level]}` : t.name}), spaceLink(t.space, t.name))),
+        el("span", {class: "meta", text: bits.join(" · ")}),
+    );
+}
+
+// Always all challenges and projects; the selected term adds its topics
+function slotsEl(g, mods) {
+    const box = el("div", {class: `offer${offerTerm ? " with-topics" : ""}`});
+    const sel = el("select", {}, el("option", {value: "", text: "Kein Semester"}), ...knownTerms().map((t) => el("option", {value: t, text: t})));
+    sel.value = offerTerm;
+    sel.addEventListener("change", () => {
+        offerTerm = sel.value;
+        renderGroups();
+        $(".offer-term select").focus();
+    });
+    box.append(el("label", {class: "offer-term"}, "Angebot anzeigen", sel));
+
+    for (const [title, project] of [["Challenges", false], ["Projekte", true]]) {
+        const list = mods.filter((m) => (m.kind === "project") === project);
+        if (list.length) box.append(el("h3", {text: title}), el("div", {class: "slots"}, ...list.map((m) => slotEl(m, offerTerm))));
+    }
+    return box;
 }
 
 function renderSummary() {
@@ -361,7 +460,9 @@ function renderGroups() {
 
         const card = el("article", {class: `group${g.modules.length > 16 ? " wide" : ""}${groupDone(g) ? " done" : ""}`}, groupTopEl(g));
 
-        if (mods.length) {
+        if (mods.length && hasOffers(g)) {
+            card.append(slotsEl(g, mods));
+        } else if (mods.length) {
             const tiles = el("div", {class: "tiles"});
             for (const m of mods) tiles.append(tileEl(m));
             card.append(tiles);
@@ -421,8 +522,11 @@ function openModule(id) {
     editingId = id;
     const {mod, group} = moduleIndex[id];
     const e = data.modules[id] || {};
-    $("#mdCode").textContent = mod.name || mod.code;
-    $("#mdMeta").textContent = [mod.name ? mod.code : null, group.name, `${mod.ects} ECTS`, LEVEL_LABEL[mod.level], mod.block ? BLOCK_LABEL : null, termText(mod)].filter(Boolean).join(" · ");
+    const topics = allTopics(mod);
+    const name = mod.name || (topics.length === 1 ? topics[0].name : "");
+    const level = topics.length === 1 ? topics[0].level : mod.level;
+    $("#mdCode").textContent = name || mod.code;
+    $("#mdMeta").textContent = [name ? mod.code : null, group.name, `${mod.ects} ECTS`, LEVEL_LABEL[level], mod.block ? BLOCK_LABEL : null, mod.variantOf ? "frühere Variante" : null].filter(Boolean).join(" · ");
     const sel = $("#mdSem");
     const sems = semesterList();
     if (isSem(e.sem) && !sems.includes(e.sem)) sems.push(e.sem);
@@ -431,8 +535,43 @@ function openModule(id) {
     sel.value = e.sem || "";
     $("#mdGrade").value = e.g || "";
     $("#mdNote").value = e.note || "";
+    // A code can be taken once: block the status while another variant has it
+    const taken = takenVariant(mod);
+    for (const b of $("#mdStatus").children) b.disabled = !!taken && ["planned", "passed"].includes(b.dataset.s) && b.dataset.s !== e.s;
     markStatusPick(e.s || "");
+    updateTopicPick(e.t || "");
     $("#modDialog").showModal();
+}
+
+// Topics and hint depend on the selected semester
+function updateTopicPick(value = $("#mdTopic").value) {
+    const {mod} = moduleIndex[editingId];
+    const sem = $("#mdSem").value;
+    const choices = mod.offers ? topicChoices(mod, sem) : [];
+    const sel = $("#mdTopic");
+    sel.replaceChildren(
+        ...(choices.length > 1 ? [el("option", {value: "", text: "Noch offen"})] : []),
+        ...choices.map((t) => el("option", {value: t.space, text: t.level ? `${t.name} (${LEVEL_LABEL[t.level]})` : t.name})));
+    sel.value = choices.some((t) => t.space === value) ? value : choices.length === 1 ? choices[0].space : "";
+    $("#mdTopicWrap").hidden = choices.length < 2;
+
+    // Spaces of the topics, also to compare them before choosing one
+    const spaces = [...(mod.info ? [{name: "Allgemeine Informationen", space: mod.info}] : []), ...choices];
+    $("#mdSpaces").replaceChildren(...spaces.map((t) => el("li", {}, el("a", {
+        href: SPACES_URL + encodeURIComponent(t.space), target: "_blank", rel: "noopener", text: `${t.name} ↗`,
+    }))));
+    $("#mdSpaces").hidden = !spaces.length;
+
+    const hints = [];
+    const taken = takenVariant(mod);
+    if (taken) hints.push(`${mod.code} ist bereits mit ${taken.ects} ECTS belegt und zählt nur einmal.`);
+    const term = termOfSem(sem);
+    if (mod.offers && term && !mod.variantOf) {
+        if (!knownTerms().includes(term)) hints.push(semKey(sem) > semKey(currentSemester()) ? `Das Angebot ${term} ist noch nicht bekannt.` : `Das Angebot ${term} ist nicht erfasst.`);
+        else if (!topicsIn(mod, term).length) hints.push(`${mod.code} ist im ${term} nicht im Angebot.`);
+    }
+    $("#mdHint").textContent = hints.join(" ");
+    $("#mdHint").hidden = !hints.length;
 }
 
 function markStatusPick(s) {
@@ -451,6 +590,8 @@ function commitModule() {
     if (g && s === "passed") e.g = g;
     const note = $("#mdNote").value.trim();
     if (note) e.note = note;
+    const topic = $("#mdTopic").value;
+    if (topic && (s === "planned" || s === "passed" || !$("#mdTopicWrap").hidden)) e.t = topic;
     if (Object.keys(e).length) data.modules[editingId] = e; else delete data.modules[editingId];
     editingId = null;
     scheduleSave();
@@ -544,6 +685,7 @@ async function runImport() {
     try {
         const r = parseStudenthub(html);
         let p = 0, run = 0;
+        const replaced = [];
         for (const f of r.found) {
             const prev = data.modules[f.id] || {};
             const e = {...prev, s: f.s === "running" ? "planned" : f.s};
@@ -551,6 +693,12 @@ async function runImport() {
             else if (f.s === "running") e.sem = currentSemester();
             if (f.s === "passed" && f.grade) e.g = f.grade;
             data.modules[f.id] = e;
+            // Studenthub decides which variant of a code counts
+            const other = takenVariant(moduleIndex[f.id].mod);
+            if (other && !r.found.some((x) => x.id === other.id)) {
+                delete data.modules[other.id];
+                replaced.push(`${other.code} (${other.ects} ECTS)`);
+            }
             f.s === "passed" ? p++ : run++;
         }
         if (r.credited) {
@@ -564,6 +712,7 @@ async function runImport() {
         msg.classList.add("ok");
         msg.textContent = `Übernommen: ${p} bestanden, ${run} laufend` +
             (r.credited ? `, ${Object.values(r.credited).reduce((a, b) => a + b, 0)} ECTS angerechnet` : "") + "." +
+            (replaced.length ? ` Ersetzt: ${replaced.join(", ")}.` : "") +
             (r.unknown.length ? ` Nicht im Katalog: ${r.unknown.join(", ")}.` : "");
     } catch (e) {
         msg.classList.add("err");
@@ -623,6 +772,7 @@ async function init() {
     });
 
     for (const b of $("#mdStatus").children) b.addEventListener("click", () => markStatusPick(b.dataset.s));
+    $("#mdSem").addEventListener("change", () => updateTopicPick());
     $("#modForm").addEventListener("submit", (e) => {
         if (e.submitter?.value === "ok") commitModule();
     });

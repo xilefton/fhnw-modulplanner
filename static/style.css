@@ -759,6 +759,121 @@ main#app {
     color: var(--muted);
 }
 
+/* Challenges & projects: one tile per code */
+.offer-term {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.offer-term select {
+    width: auto;
+    padding: 5px 8px;
+    color: var(--ink);
+}
+
+.offer h3 {
+    margin: 14px 0 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.slots {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px;
+}
+
+.with-topics .slots {
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+}
+
+.tile.slot {
+    flex-direction: column;
+    gap: 3px;
+    padding: 9px 8px 8px 12px;
+}
+
+/* The code button covers the whole row, Space links stay on top */
+.slot .code {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    overflow: visible;
+}
+
+.slot .code::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9px;
+}
+
+.slot .code:focus-visible {
+    outline: none;
+}
+
+.slot .code:focus-visible::after {
+    outline: 2px solid var(--focus);
+}
+
+.tile.slot .code-line {
+    flex-wrap: wrap;
+    row-gap: 0;
+}
+
+.slot .state {
+    margin-left: auto;
+    font-size: 12px;
+    white-space: nowrap;
+    color: var(--muted);
+}
+
+.slot .state .grade {
+    margin-left: 6px;
+}
+
+.slot .space-link {
+    position: relative;
+    z-index: 1;
+    flex: none;
+    margin-left: auto;
+}
+
+.slot .topic {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 12.5px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+/* Topics with different levels under one code */
+.slot .topic[class*="lvl-"] {
+    padding: 3px 6px;
+    border-radius: 6px;
+}
+
+.slot .topic.lvl-basis {
+    background: var(--lvl-basis);
+}
+
+.slot .topic.lvl-intermediate {
+    background: var(--lvl-intermediate);
+}
+
+.slot .topic.lvl-advanced {
+    background: var(--lvl-advanced);
+}
+
+.slot.locked {
+    background: var(--soft);
+    color: var(--muted);
+}
+
 .empty-group {
     font-size: 13px;
     color: var(--muted);
@@ -902,6 +1017,35 @@ dialog form {
     border-radius: 9px;
     padding: 9px 4px;
     font-size: 13.5px;
+}
+
+.status-pick button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.md-spaces {
+    list-style: none;
+    margin: -4px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+    font-size: 13px;
+}
+
+.md-spaces a {
+    color: var(--focus);
+    text-decoration: none;
+}
+
+.md-spaces a:hover {
+    text-decoration: underline;
+}
+
+.md-hint {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
 }
 
 .status-pick button.active[data-s=""] {

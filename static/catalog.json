@@ -763,53 +763,122 @@
           "id": "cp/ced1/6",
           "code": "ced1",
           "ects": 6,
+          "offers": [
+            {
+              "term": "FS27",
+              "topics": [
+                {
+                  "name": "Demografie Challenge",
+                  "space": "demografie-challenge",
+                  "level": "basis"
+                }
+              ]
+            },
+            {
+              "term": "HS26",
+              "topics": [
+                {
+                  "name": "Demografie Challenge",
+                  "space": "demografie-challenge",
+                  "level": "basis"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cp/ced1/4",
+          "code": "ced1",
+          "ects": 4,
           "name": "Demografie Challenge",
-          "level": "basis",
-          "term": "FS27",
-          "space": "demografie-challenge"
+          "space": "demografie-challenge",
+          "variantOf": "cp/ced1/6",
+          "offers": []
         },
         {
           "id": "cp/cai2/6",
           "code": "cai2",
           "ects": 6,
-          "name": "Token Economy",
-          "level": "basis",
-          "term": "FS27",
-          "space": "tokenomics-challenge-technological-foundations-of-the-ai-boom"
+          "offers": [
+            {
+              "term": "FS27",
+              "topics": [
+                {
+                  "name": "Token Economy",
+                  "space": "tokenomics-challenge-technological-foundations-of-the-ai-boom",
+                  "level": "basis"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "cp/cai1/6",
           "code": "cai1",
           "ects": 6,
-          "name": "Agentic AI Challenge",
-          "level": "basis",
-          "term": "FS27",
-          "space": "agentic-ai-challenge"
+          "offers": [
+            {
+              "term": "FS27",
+              "topics": [
+                {
+                  "name": "Agentic AI Challenge",
+                  "space": "agentic-ai-challenge",
+                  "level": "basis"
+                }
+              ]
+            },
+            {
+              "term": "HS26",
+              "topics": [
+                {
+                  "name": "Agentic AI Challenge",
+                  "space": "agentic-ai-challenge",
+                  "level": "basis"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "cp/cdk1/6",
           "code": "cdk1",
           "ects": 6,
-          "name": "Klimadaten Challenge",
-          "level": "intermediate",
-          "term": "FS27",
-          "space": "klimadaten-challenge"
+          "offers": [
+            {
+              "term": "FS27",
+              "topics": [
+                {
+                  "name": "Klimadaten Challenge",
+                  "space": "klimadaten-challenge",
+                  "level": "intermediate"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "cp/ctg1/6",
           "code": "ctg1",
           "ects": 6,
-          "name": "Digital Atlas of Swiss Food Culture / Biodiversifizierungs-Challenge",
-          "level": "intermediate",
-          "term": "FS27",
-          "space": [
+          "offers": [
             {
-              "slug": "digital-atlas-of-swiss-food-culture",
-              "name": "Digital Atlas of Swiss Food Culture"
+              "term": "FS27",
+              "topics": [
+                {
+                  "name": "Biodiversifizierungs-Challenge",
+                  "space": "biodiversifizierungs-challenge",
+                  "level": "intermediate"
+                }
+              ]
             },
             {
-              "slug": "biodiversifizierungs-challenge",
-              "name": "Biodiversifizierungs-Challenge"
+              "term": "HS26",
+              "topics": [
+                {
+                  "name": "Digital Atlas of Swiss Food Culture",
+                  "space": "digital-atlas-of-swiss-food-culture"
+                }
+              ]
             }
           ]
         },
@@ -817,43 +886,72 @@
           "id": "cp/cnlp1/6",
           "code": "cnlp1",
           "ects": 6,
-          "name": "Lost in Switzerland? - Building a GeoGuessr Agent",
-          "level": "intermediate",
-          "term": "FS27",
-          "space": "lost-in-switzerland-building-a-geoguessr-agent"
+          "offers": [
+            {
+              "term": "FS27",
+              "topics": [
+                {
+                  "name": "Lost in Switzerland? - Building a GeoGuessr Agent",
+                  "space": "lost-in-switzerland-building-a-geoguessr-agent",
+                  "level": "intermediate"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "cp/cml1/6",
           "code": "cml1",
           "ects": 6,
-          "name": "Seeing cognitive impairments in data",
-          "level": "advanced",
-          "term": "FS27",
-          "space": "seeing-cognitive-impairments-in-data"
+          "offers": [
+            {
+              "term": "FS27",
+              "topics": [
+                {
+                  "name": "Seeing cognitive impairments in data",
+                  "space": "seeing-cognitive-impairments-in-data",
+                  "level": "advanced"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "cp/cdl1/6",
           "code": "cdl1",
           "ects": 6,
-          "name": "Sensor-based Activity Recognition",
-          "level": "advanced",
-          "term": "FS27",
-          "space": "sensor-based-activity-recognition"
+          "offers": [
+            {
+              "term": "FS27",
+              "topics": [
+                {
+                  "name": "Sensor-based Activity Recognition",
+                  "space": "sensor-based-activity-recognition",
+                  "level": "advanced"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "cp/cda2/6",
           "code": "cda2",
           "ects": 6,
-          "name": "Prädiktive Direkte Demokratie / Robot Challenge",
-          "term": "FS27",
-          "space": [
+          "offers": [
             {
-              "slug": "praediktive-direkte-demokratie",
-              "name": "Prädiktive Direkte Demokratie"
-            },
-            {
-              "slug": "robot-challenge",
-              "name": "Robot Challenge"
+              "term": "FS27",
+              "topics": [
+                {
+                  "name": "Robot Challenge",
+                  "space": "robot-challenge",
+                  "level": "basis"
+                },
+                {
+                  "name": "Prädiktive Direkte Demokratie",
+                  "space": "praediktive-direkte-demokratie",
+                  "level": "intermediate"
+                }
+              ]
             }
           ]
         },
@@ -861,46 +959,82 @@
           "id": "cp/cx4/6",
           "code": "cx4",
           "ects": 6,
-          "name": "Challenge X 4",
-          "term": "FS27",
-          "space": "challenge-x"
+          "offers": [
+            {
+              "term": "FS27",
+              "topics": [
+                {
+                  "name": "Challenge X 4",
+                  "space": "challenge-x"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "cp/ghc/3",
           "code": "ghc",
           "ects": 3,
-          "name": "Glam Hack Challenge",
-          "term": "FS27",
-          "space": "glam-hack-challenge",
-          "block": true
+          "block": true,
+          "offers": [
+            {
+              "term": "FS27",
+              "topics": [
+                {
+                  "name": "Glam Hack Challenge",
+                  "space": "glam-hack-challenge"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "cp/cx6/6",
           "code": "cx6",
           "ects": 6,
-          "name": "Challenge X 6",
-          "term": "FS27",
-          "space": "challenge-x"
+          "offers": [
+            {
+              "term": "FS27",
+              "topics": [
+                {
+                  "name": "Challenge X 6",
+                  "space": "challenge-x"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "cp/pro2D/6",
           "code": "pro2D",
           "ects": 6,
+          "kind": "project",
           "name": "Projekt 1 & 2 Data Science",
-          "level": "basis",
-          "term": "FS27",
-          "space": [
+          "info": "allgemeine-informationen-zu-projekten-pro2d-pro4d",
+          "offers": [
             {
-              "slug": "allgemeine-informationen-zu-projekten-pro2d-pro4d",
-              "name": "Allgemeine Informationen"
+              "term": "FS27",
+              "topics": [
+                {
+                  "name": "Licht und Zerfall – Stabilisatorenwirkung von Kunststoffen datenbasiert bewerten (HTU FHNW)",
+                  "space": "licht-und-zerfall-stabilisatorenwirkung-von-kunststoffen-datenbasiert-bewerten",
+                  "level": "basis"
+                },
+                {
+                  "name": "Prüfaufwand reduzieren: Stichprobenprüfung bei Medizinalprodukten (Jabil)",
+                  "space": "pruefaufwand-reduzieren-stichprobenpruefung-bei-medizinalprodukten",
+                  "level": "basis"
+                }
+              ]
             },
             {
-              "slug": "licht-und-zerfall-stabilisatorenwirkung-von-kunststoffen-datenbasiert-bewerten",
-              "name": "Licht und Zerfall – Stabilisatorenwirkung von Kunststoffen datenbasiert bewerten (HTU FHNW)"
-            },
-            {
-              "slug": "pruefaufwand-reduzieren-stichprobenpruefung-bei-medizinalprodukten",
-              "name": "Prüfaufwand reduzieren: Stichprobenprüfung bei Medizinalprodukten (Jabil)"
+              "term": "HS26",
+              "topics": [
+                {
+                  "name": "Vibwife Dashboard: Datenbasiert begleiten. Natürlich gebären.",
+                  "space": "vibwife-dashboard-datenbasiert-begleiten-natuerlich-gebaeren"
+                }
+              ]
             }
           ]
         },
@@ -908,21 +1042,24 @@
           "id": "cp/pro4D/6",
           "code": "pro4D",
           "ects": 6,
+          "kind": "project",
           "name": "Projekt 3 & 4 Data Science",
-          "level": "intermediate",
-          "term": "FS27",
-          "space": [
+          "info": "allgemeine-informationen-zu-projekten-pro2d-pro4d",
+          "offers": [
             {
-              "slug": "allgemeine-informationen-zu-projekten-pro2d-pro4d",
-              "name": "Allgemeine Informationen"
-            },
-            {
-              "slug": "auftragswellen-prognostizieren",
-              "name": "Auftragswellen prognostizieren (Jabil)"
-            },
-            {
-              "slug": "computergestuetztes-clustering-industrieller-energieverbraucher-im-kanton-aargau",
-              "name": "Computergestütztes Clustering industrieller Energieverbraucher im Kanton Aargau (BVU des Kantons Aargau)"
+              "term": "FS27",
+              "topics": [
+                {
+                  "name": "Auftragswellen prognostizieren (Jabil)",
+                  "space": "auftragswellen-prognostizieren",
+                  "level": "intermediate"
+                },
+                {
+                  "name": "Computergestütztes Clustering industrieller Energieverbraucher im Kanton Aargau (BVU des Kantons Aargau)",
+                  "space": "computergestuetztes-clustering-industrieller-energieverbraucher-im-kanton-aargau",
+                  "level": "intermediate"
+                }
+              ]
             }
           ]
         },
@@ -930,159 +1067,307 @@
           "id": "cp/prax1/6",
           "code": "prax1",
           "ects": 6,
-          "name": "Praxisprojekt",
-          "level": "advanced",
-          "term": "FS27",
-          "space": "praxisprojekt"
+          "kind": "project",
+          "offers": [
+            {
+              "term": "FS27",
+              "topics": [
+                {
+                  "name": "Praxisprojekt",
+                  "space": "praxisprojekt"
+                }
+              ]
+            },
+            {
+              "term": "HS26",
+              "topics": [
+                {
+                  "name": "Praxisprojekt",
+                  "space": "praxisprojekt"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "cp/prax2/6",
           "code": "prax2",
           "ects": 6,
-          "name": "Praxisprojekt",
-          "level": "advanced",
-          "term": "FS27",
-          "space": "praxisprojekt"
+          "kind": "project",
+          "offers": [
+            {
+              "term": "FS27",
+              "topics": [
+                {
+                  "name": "Praxisprojekt",
+                  "space": "praxisprojekt"
+                }
+              ]
+            },
+            {
+              "term": "HS26",
+              "topics": [
+                {
+                  "name": "Praxisprojekt",
+                  "space": "praxisprojekt"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "cp/pro5D/6",
           "code": "pro5D",
           "ects": 6,
-          "name": "Projekt 5 Data Science",
-          "level": "advanced",
-          "term": "FS27",
-          "space": "allgemeine-informationen-zum-projekt-pro5d-und-bat"
+          "kind": "project",
+          "offers": [
+            {
+              "term": "FS27",
+              "topics": [
+                {
+                  "name": "Projekt 5 Data Science",
+                  "space": "allgemeine-informationen-zum-projekt-pro5d-und-bat",
+                  "level": "advanced"
+                }
+              ]
+            },
+            {
+              "term": "HS26",
+              "topics": [
+                {
+                  "name": "Projekt 5 Data Science",
+                  "space": "allgemeine-informationen-zum-projekt-pro5d-und-bat",
+                  "level": "advanced"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "cp/bat/12",
           "code": "bat",
           "ects": 12,
-          "name": "Bachelorthesis",
-          "level": "advanced",
-          "term": "FS27",
-          "space": "allgemeine-informationen-zum-projekt-pro5d-und-bat"
-        },
-        {
-          "id": "cp/ced1/4",
-          "code": "ced1",
-          "ects": 4,
-          "name": "Demografie Challenge",
-          "space": "demografie-challenge"
+          "kind": "project",
+          "offers": [
+            {
+              "term": "FS27",
+              "topics": [
+                {
+                  "name": "Bachelorthesis",
+                  "space": "allgemeine-informationen-zum-projekt-pro5d-und-bat",
+                  "level": "advanced"
+                }
+              ]
+            },
+            {
+              "term": "HS26",
+              "topics": [
+                {
+                  "name": "Bachelorthesis",
+                  "space": "allgemeine-informationen-zum-projekt-pro5d-und-bat",
+                  "level": "advanced"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "cp/cda1/6",
           "code": "cda1",
-          "ects": 6
+          "ects": 6,
+          "offers": []
         },
         {
           "id": "cp/cwe1/6",
           "code": "cwe1",
-          "ects": 6
+          "ects": 6,
+          "offers": []
         },
         {
           "id": "cp/cml2/6",
           "code": "cml2",
-          "ects": 6
+          "ects": 6,
+          "offers": []
         },
         {
           "id": "cp/cx3/6",
           "code": "cx3",
           "ects": 6,
-          "name": "Challenge X 3",
-          "space": "challenge-x"
+          "offers": [
+            {
+              "term": "HS26",
+              "topics": [
+                {
+                  "name": "Challenge X 3",
+                  "space": "challenge-x"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "cp/cich/3",
           "code": "cich",
           "ects": 3,
-          "name": "Climate Justice!? Daten-Challenge: Klima & Gerechtigkeit",
-          "space": "climate-justice-daten-challenge-klima-gerechtigkeit-blockmodul"
+          "block": true,
+          "offers": [
+            {
+              "term": "HS26",
+              "topics": [
+                {
+                  "name": "Climate Justice!? Daten-Challenge: Klima & Gerechtigkeit",
+                  "space": "climate-justice-daten-challenge-klima-gerechtigkeit-blockmodul"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "cp/cx5/6",
           "code": "cx5",
           "ects": 6,
-          "name": "Challenge X 5",
-          "space": "challenge-x"
+          "offers": [
+            {
+              "term": "HS26",
+              "topics": [
+                {
+                  "name": "Challenge X 5",
+                  "space": "challenge-x"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "cp/ccv1/6",
           "code": "ccv1",
-          "ects": 6
+          "ects": 6,
+          "offers": []
         },
         {
           "id": "cp/cgml/6",
           "code": "cgml",
           "ects": 6,
-          "name": "Fraud-Detection using Graphs",
-          "space": "fraud-detection-using-graphs"
+          "offers": [
+            {
+              "term": "HS26",
+              "topics": [
+                {
+                  "name": "Fraud-Detection using Graphs",
+                  "space": "fraud-detection-using-graphs"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "cp/cwm1/4",
           "code": "cwm1",
-          "ects": 4
+          "ects": 4,
+          "offers": []
         },
         {
           "id": "cp/csp1/6",
           "code": "csp1",
           "ects": 6,
-          "name": "Time-series Challenge",
-          "space": "time-series-challenge"
+          "offers": [
+            {
+              "term": "HS26",
+              "topics": [
+                {
+                  "name": "Time-series Challenge",
+                  "space": "time-series-challenge"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "cp/cds1/6",
           "code": "cds1",
           "ects": 6,
-          "name": "Balance Energy Price Prediction Challenge",
-          "space": "balance-energy-price-prediction-challenge"
+          "offers": [
+            {
+              "term": "HS26",
+              "topics": [
+                {
+                  "name": "Balance Energy Price Prediction Challenge",
+                  "space": "balance-energy-price-prediction-challenge"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "cp/cde2/6",
           "code": "cde2",
-          "ects": 6
+          "ects": 6,
+          "offers": []
         },
         {
           "id": "cp/cde1/6",
           "code": "cde1",
           "ects": 6,
-          "name": "Cybersecurity Challenge / Vision-based Traffic Monitoring",
-          "space": [
+          "offers": [
             {
-              "slug": "cybersecurity-challenge",
-              "name": "Cybersecurity Challenge"
-            },
-            {
-              "slug": "vision-based-traffic-monitoring",
-              "name": "Vision-based Traffic Monitoring"
+              "term": "HS26",
+              "topics": [
+                {
+                  "name": "Cybersecurity Challenge",
+                  "space": "cybersecurity-challenge"
+                },
+                {
+                  "name": "Vision-based Traffic Monitoring",
+                  "space": "vision-based-traffic-monitoring"
+                }
+              ]
             }
           ]
         },
         {
           "id": "cp/cba1/6",
           "code": "cba1",
-          "ects": 6
+          "ects": 6,
+          "offers": []
         },
         {
           "id": "cp/oc1/9",
           "code": "oc1",
-          "ects": 9
+          "ects": 9,
+          "offers": []
         },
         {
           "id": "cp/pro3I/6",
           "code": "pro3I",
-          "ects": 6
+          "ects": 6,
+          "kind": "project",
+          "offers": []
         },
         {
           "id": "cp/pro4I/6",
           "code": "pro4I",
-          "ects": 6
+          "ects": 6,
+          "kind": "project",
+          "offers": []
         },
         {
           "id": "cp/pro3D/6",
           "code": "pro3D",
           "ects": 6,
+          "kind": "project",
           "name": "Projekt 3 & 4 Data Science",
-          "space": "allgemeine-informationen-zu-projekten-pro2d-pro4d"
+          "info": "allgemeine-informationen-zu-projekten-pro2d-pro4d",
+          "offers": [
+            {
+              "term": "HS26",
+              "topics": [
+                {
+                  "name": "Mittelverteilung für die Energieforschung mit konsolidierten Finanzdaten",
+                  "space": "mittelverteilung-fuer-die-energieforschung-mit-konsolidierten-finanzdaten"
+                }
+              ]
+            }
+          ]
         }
       ]
     },

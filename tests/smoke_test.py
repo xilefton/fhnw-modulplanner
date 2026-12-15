@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import socket
 import subprocess
 import sys
@@ -58,6 +59,12 @@ def main():
             mods = [m for g in cat["groups"] for m in g["modules"]]
             check("Catalog valid", st == 200 and len(mods) > 100)
             check("Module IDs unique", len({m["id"] for m in mods}) == len(mods))
+
+            slots = [m for m in mods if "offers" in m]
+            offers = [o for m in slots for o in m["offers"]]
+            check("Offers complete", offers and all(re.fullmatch(r"(FS|HS)\d\d", o["term"]) and o["topics"] and all(t["name"] and t["space"] for t in o["topics"]) for o in offers))
+            check("One offer per code and term", all(len({o["term"] for o in m["offers"]}) == len(m["offers"]) for m in slots))
+            check("Variants share the code", all(any(x["id"] == m["variantOf"] and x["code"] == m["code"] for x in slots) for m in slots if "variantOf" in m))
 
             st, body = req(base, "/api/version")
             check("Version", st == 200 and json.loads(body)["version"] == "test")

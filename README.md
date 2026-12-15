@@ -90,3 +90,31 @@ PORT=8090
 uv run --env-file .env server.py    # → http://localhost:8090
 uv run tests/smoke_test.py          # dieselben Tests wie auf GitHub
 ```
+
+## Angebot der Challenges & Projekte aktualisieren
+
+Ein Kürzel kann nur einmal gemacht werden, steht aber je nach Semester für andere Themen. In `static/catalog.json` hat deshalb jedes Kürzel der Gruppe `cp` eine Liste `offers`. Für ein neues Semester kommt ein Eintrag dazu, bestehende bleiben stehen:
+
+```json
+{
+  "id": "cp/cda2/6",
+  "code": "cda2",
+  "ects": 6,
+  "offers": [
+    {
+      "term": "FS27",
+      "topics": [
+        {"name": "Robot Challenge", "space": "robot-challenge", "level": "basis"},
+        {"name": "Prädiktive Direkte Demokratie", "space": "praediktive-direkte-demokratie", "level": "intermediate"}
+      ]
+    }
+  ]
+}
+```
+
+- `space`: Ende der Space-URL. Daran wird auch das gewählte Thema gespeichert, also nachträglich nicht ändern.
+- `level` (optional): `basis`, `intermediate` oder `advanced`. Weglassen, wenn mehrere Niveaus möglich sind.
+- `kind: "project"`: erscheint unter «Projekte» statt «Challenges».
+- `variantOf`: frühere Variante desselben Kürzels mit anderen ECTS (z.B. `ced1` mit 4 ECTS). Nur eine der beiden lässt sich belegen.
+
+Das neue Semester erscheint automatisch zuoberst in der Auswahl «Angebot anzeigen».
